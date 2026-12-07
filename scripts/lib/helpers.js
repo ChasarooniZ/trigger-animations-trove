@@ -38,3 +38,10 @@ export function getCurrentScreenPositionData() {
     },
   ];
 }
+
+export function hasJB2A() {
+  return (
+    game.modules.get("jb2a_patreon")?.active ||
+    game.modules.get("JB2A_DnD5e")?.active
+  );
+}

@@ -3,6 +3,10 @@
 - **Animations**
   - **Updated**
   - (Chasarooni) Befuddle _Fixed sound file_
+  - (Chasarooni) Rage _Actually included changes from `1.0.0` release_
+- **New**
+  - Added a warning for when the user is missing a `JB2a`
+  - Added a new `Animation Template` for `Teleport`
 
 ## 1.0.1
 

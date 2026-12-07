@@ -2,6 +2,7 @@ import { setupAPI } from "./api.js";
 import { getAnimationsToAddAndUpdateFlags } from "./enableNewAnimations.js";
 import { getTriggersToAddAndUpdateFlags } from "./enableNewTriggers.js";
 import { registerTriggerAnimationTemplates } from "./handleTemplates.js";
+import { hasJB2A } from "./lib/helpers.js";
 import { setupTokenImageFormHooks } from "./lib/token-forms.js";
 import { sendUpdateMessage } from "./lib/updateMessage.js";
 import { setupSettings } from "./settings.js";
@@ -42,6 +43,26 @@ Hooks.once("init", async function () {
         await sendUpdateMessage({
           animations: animList,
           triggers: triggerList,
+        });
+      }
+      if (!hasJB2A()) {
+        foundry.applications.api.DialogV2.prompt({
+          window: {
+            title: game.modules.get(MODULE_ID)?.title,
+            icon: "fa-solid fa-circle-exclamation",
+          },
+          position: { left: 100 },
+          content: `
+          <h2>${game.i18n.localize("pf2e-trigger-animations-trove.notification.no-jb2a.header")}</h2>
+          <p>${game.i18n.localize("pf2e-trigger-animations-trove.notification.no-jb2a.body.issue-explained")}</p>
+          <p>${game.i18n.format(
+            "pf2e-trigger-animations-trove.notification.no-jb2a.body.versions",
+            {
+              freeLink: "https://foundryvtt.com/packages/JB2A_DnD5e",
+              patreonLink: "https://www.patreon.com/cw/JB2A",
+            },
+          )}</p>
+          <p><i>${game.i18n.localize("pf2e-trigger-animations-trove.notification.no-jb2a.body.version-diff-note")}</i></p>`,
         });
       }
     }

@@ -36,6 +36,16 @@
         }
       }
     },
+    "notification": {
+      "no-jb2a": {
+        "header": "Missing JB2a",
+        "body": {
+          "issue-explained": "Looks like you don't have a version of JB2a installed. That asset pack is required to get any of the animations in Trigger Animation Trove to play.",
+          "versions": "To fix this install and enable either the <a href='{freeLink}'>free</a> version or the <a href='{patreonLink}'>patreon</a> version.",
+          "version-diff-note": "Note. All animations included in Trove will have a free version backup, they may not be as accurate or good looking, but they do exist"
+        }
+      }
+    },
     "animation": {
       "recall-knowledge": {
         "think": {

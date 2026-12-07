@@ -152,8 +152,8 @@
     {
       "type": "play",
       "position": {
-        "x": 3372.063048063047,
-        "y": 546.2077922077924
+        "x": 3572.063048063047,
+        "y": 543.2077922077924
       },
       "id": "SW6ZeNxbHQVg27Dj",
       "inputs": {
@@ -1270,6 +1270,27 @@
       "id": "OEqxD4e5k9ZblVp7",
       "outs": {
         "out": {
+          "connection": "zhfYQaJn16pjGok3:ins:in"
+        }
+      }
+    },
+    {
+      "type": "snd-volume",
+      "inputs": {
+        "sound": {
+          "connection": "OEqxD4e5k9ZblVp7:outputs:sound"
+        },
+        "volume": {
+          "value": 0.5
+        }
+      },
+      "position": {
+        "x": 3337,
+        "y": 546.2500000000001
+      },
+      "id": "zhfYQaJn16pjGok3",
+      "outs": {
+        "out": {
           "connection": "SW6ZeNxbHQVg27Dj:ins:in"
         }
       }
@@ -1278,7 +1299,7 @@
   "name": "Rage",
   "description": "<p>Rewritten by @Chasarooni</p><p>Original Animation from @MrVauxs</p>",
   "folder": "Class Features",
-  "id": "CaNR7tmRnIn4DEOq",
+  "id": "RpnuRIMKweCRCZms",
   "variables": {
     "wjDV7ApiwKUADuEn:outputs:70aosF6hawepmW0s": {
       "isArray": false,
@@ -1295,5 +1316,6 @@
       "label": "Item Name",
       "type": "text"
     }
-  }
+  },
+  "tags": ["PF2e Trove", "pf2e", "class_features", "barbarian"]
 }
