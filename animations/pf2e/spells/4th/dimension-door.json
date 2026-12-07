@@ -1,0 +1,55 @@
+{
+  "name": "Dimension Door",
+  "folder": "Spells",
+  "priority": 0,
+  "description": "<p>Created by @Chasarooni</p>",
+  "nodes": [
+    {
+      "id": "paZGfFSpW9C0RARP",
+      "position": {
+        "x": 400,
+        "y": 200
+      },
+      "type": "animation-event",
+      "inputs": {
+        "name": {
+          "value": "spell:dimension-door"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "zY1CCR1msFqwbr80:ins:in"
+        }
+      }
+    },
+    {
+      "type": "execute-animation",
+      "position": {
+        "x": 668.9230769230769,
+        "y": 186.4
+      },
+      "id": "zY1CCR1msFqwbr80",
+      "inputs": {
+        "name": {
+          "value": "spell:translocate"
+        },
+        "actor": {
+          "connection": "paZGfFSpW9C0RARP:outputs:actor"
+        },
+        "sources": {
+          "connection": "paZGfFSpW9C0RARP:outputs:sources"
+        },
+        "targets": {
+          "connection": "paZGfFSpW9C0RARP:outputs:targets"
+        },
+        "item": {
+          "connection": "paZGfFSpW9C0RARP:outputs:item"
+        },
+        "options": {
+          "connection": "paZGfFSpW9C0RARP:outputs:options"
+        }
+      }
+    }
+  ],
+  "id": "hpyOySajzz9hUnkL"
+}

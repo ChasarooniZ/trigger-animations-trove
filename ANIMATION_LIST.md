@@ -234,6 +234,8 @@
 
 - Chromatic Ray 🔊🆓✅ (✍🏼 @Chasarooni)
 - Divine Wrath 🔊🆓✅ (✍🏼 @Suldrun45, 🛠️ @Chasarooni)
+- Dimension Door 🔊🆓✅ (✍🏼 @Chasarooni)
+- Translocate 🔊🆓✅ (✍🏼 @Chasarooni)
 
 #### 5th Rank Spells
 
@@ -256,11 +258,13 @@
 #### 8th Rank Spells
 
 - Dessicate 🔊🆓 (✍🏼 @Chasarooni)
+- Polar Ray 🔊🆓✅ (✍🏼 @Chasarooni)
 - Spirit Song 🔊🆓✅ (✍🏼 @Chasarooni)
 - Stars of Another Sky 🔊🆓✅ (✍🏼 @Chasarooni)
 
 #### 9th Rank Spells
 
+- Massacre 🔊🆓✅ (✍🏼 @Chasarooni)
 - Unfathomable Song 🔊🆓✅ (✍🏼 @Chasarooni)
 - Wails of the Damned 🔊🆓✅ (✍🏼 @Chasarooni)
 

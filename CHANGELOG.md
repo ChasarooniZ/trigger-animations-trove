@@ -1,9 +1,11 @@
 ## Unreleased
 
 - **Animations**
+  - **New**
+    - (Chasarooni) Polar Ray, Translocate, Dimension Door, Massacre
   - **Updated**
-  - (Chasarooni) Befuddle _Fixed sound file_
-  - (Chasarooni) Rage _Actually included changes from `1.0.0` release_
+    - (Chasarooni) Befuddle _Fixed sound file_
+    - (Chasarooni) Rage _Actually included changes from `1.0.0` release_
 - **New**
   - Added a warning for when the user is missing a `JB2a`
   - Added a new `Animation Template` for `Teleport`

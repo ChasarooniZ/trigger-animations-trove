@@ -1,0 +1,809 @@
+{
+  "id": "m8qkpx3aq9fzPO5O",
+  "name": "Translocate",
+  "folder": "Spells",
+  "priority": 0,
+  "description": "<p>Created by @Chasarooni</p>",
+  "nodes": [
+    {
+      "id": "GKlnegJ4I1qljK5Z",
+      "position": {
+        "x": -547.8888888888886,
+        "y": 146.33333333333343
+      },
+      "type": "animation-event",
+      "inputs": {
+        "name": {
+          "value": "spell:translocate"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "TykluVfJBVeVnSqy:ins:in"
+        }
+      }
+    },
+    {
+      "type": "snd-flow",
+      "inputs": {
+        "preset": {
+          "value": "troveSound"
+        },
+        "sound": {
+          "connection": "TUmQA54cup4P9jrr:outputs:sound"
+        }
+      },
+      "position": {
+        "x": 1901.0833333333337,
+        "y": 562.6111111111112
+      },
+      "id": "Q0PpCIQXmPpwHtRP",
+      "outs": {
+        "out": {
+          "connection": "f6vXIH0S1LXSUYvV:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-sound",
+      "position": {
+        "x": 1618.3333333333335,
+        "y": 560.7777777777777
+      },
+      "id": "TUmQA54cup4P9jrr",
+      "inputs": {
+        "file": {
+          "value": "ggg-sfx.magic.occult.movement.teleportation.01.01"
+        },
+        "item": {
+          "connection": "yGWhjqiP4IN7UdqV:outputs:entry"
+        },
+        "location": {
+          "connection": "5Rhc5LzCAJucuE6r:outputs:entry"
+        },
+        "moveTowards": {
+          "connection": "LiQxqDygSe1JH0q3:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "Q0PpCIQXmPpwHtRP:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1492.7777777777778,
+        "y": 518.4166666666665
+      },
+      "id": "yGWhjqiP4IN7UdqV"
+    },
+    {
+      "type": "crosshair",
+      "position": {
+        "x": -99.8269230769231,
+        "y": 138.14999999999998
+      },
+      "id": "J8ZrRQH8lau8kCDm",
+      "outs": {
+        "configure": {
+          "connection": "cGflmjKnHRUL3qZK:ins:in"
+        },
+        "placed": {
+          "connection": "wY5UIGpFCyrXeqCK:ins:in"
+        }
+      },
+      "inputs": {
+        "name": {
+          "value": "location"
+        }
+      }
+    },
+    {
+      "type": "cross-appearance",
+      "position": {
+        "x": 1250.9468864468863,
+        "y": -58.03571428571462
+      },
+      "id": "bdjOQQpX4yR3Gkdp",
+      "inputs": {
+        "crosshair": {
+          "connection": "J8ZrRQH8lau8kCDm:outputs:crosshair"
+        },
+        "label": {
+          "value": "Teleport Location"
+        },
+        "texture": {
+          "connection": "cGflmjKnHRUL3qZK:outputs:n5rZQVrWYISTGnrn"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "TEzPqQOEjtExUcaZ:ins:in"
+        }
+      }
+    },
+    {
+      "type": "extract-actor",
+      "custom": {
+        "outputs": {
+          "n5rZQVrWYISTGnrn": {
+            "id": "n5rZQVrWYISTGnrn",
+            "input": "prototypeToken.texture.src",
+            "label": "Texture",
+            "slug": "path",
+            "isArray": false,
+            "type": "text"
+          },
+          "EJj9NwCpgiYOgyrv": {
+            "id": "EJj9NwCpgiYOgyrv",
+            "input": "prototypeToken.width",
+            "label": "Width",
+            "slug": "path",
+            "isArray": false,
+            "type": "number"
+          }
+        }
+      },
+      "position": {
+        "x": 234.83333333333394,
+        "y": 2.2737367544323206e-13
+      },
+      "id": "cGflmjKnHRUL3qZK",
+      "inputs": {
+        "input": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:sources"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "HsP6GL2Wbv7l4sqG:ins:in"
+        }
+      }
+    },
+    {
+      "type": "extract-item",
+      "custom": {
+        "outputs": {
+          "iobf39s0PofJOmyv": {
+            "id": "iobf39s0PofJOmyv",
+            "input": "rank",
+            "label": "Rank",
+            "slug": "path",
+            "isArray": false,
+            "type": "number"
+          },
+          "Lolq8bhGuz1JOepr": {
+            "id": "Lolq8bhGuz1JOepr",
+            "input": "range.max",
+            "label": "Range",
+            "slug": "path",
+            "isArray": false,
+            "type": "number"
+          }
+        }
+      },
+      "position": {
+        "x": -313.8824786324776,
+        "y": 155.42777777777786
+      },
+      "id": "TykluVfJBVeVnSqy",
+      "inputs": {
+        "input": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:item"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "J8ZrRQH8lau8kCDm:ins:in"
+        }
+      }
+    },
+    {
+      "type": "compare-numbers",
+      "position": {
+        "x": 1498.8808691308705,
+        "y": -47.176406926406685
+      },
+      "id": "TEzPqQOEjtExUcaZ",
+      "inputs": {
+        "compare": {
+          "value": "lt"
+        },
+        "b": {
+          "value": 5
+        },
+        "a": {
+          "connection": "IMFZkufsbL8pG47a:outputs:entry"
+        }
+      },
+      "outs": {
+        "true": {
+          "connection": "VgGjz6XcN4c2A0Aw:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "TykluVfJBVeVnSqy:outputs:iobf39s0PofJOmyv"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1374.503246753248,
+        "y": -102.7445887445885
+      },
+      "id": "IMFZkufsbL8pG47a"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "TykluVfJBVeVnSqy:outputs:Lolq8bhGuz1JOepr"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1610.8668831168843,
+        "y": 184.3463203463208
+      },
+      "id": "z1HJvqEgXSuugVnV"
+    },
+    {
+      "type": "cross-behavior",
+      "inputs": {
+        "showRange": {
+          "value": true
+        },
+        "wallBehavior": {
+          "value": "lineOfSight"
+        },
+        "limitMaxRange": {
+          "connection": "z1HJvqEgXSuugVnV:outputs:entry"
+        },
+        "crosshair": {
+          "connection": "bdjOQQpX4yR3Gkdp:outputs:crosshair"
+        },
+        "location": {
+          "connection": "dUxgJv3aFaFCHL5L:outputs:entry"
+        }
+      },
+      "position": {
+        "x": 1735.366883116885,
+        "y": -59.653679653679035
+      },
+      "id": "VgGjz6XcN4c2A0Aw"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:sources"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1600.6168831168843,
+        "y": -105.65367965367926
+      },
+      "id": "dUxgJv3aFaFCHL5L"
+    },
+    {
+      "type": "get-quality",
+      "position": {
+        "x": 217.6730769230769,
+        "y": 560.75
+      },
+      "id": "wY5UIGpFCyrXeqCK",
+      "outs": {
+        "low": {
+          "connection": "LtaHQLkg7N87XTpz:ins:in"
+        },
+        "medium": {
+          "connection": "LtaHQLkg7N87XTpz:ins:in"
+        },
+        "high": {
+          "connection": "LtaHQLkg7N87XTpz:ins:in"
+        },
+        "minimal": {
+          "connection": "Rj9GiAdYwYA5AMbz:ins:in"
+        }
+      }
+    },
+    {
+      "type": "execute-animation",
+      "position": {
+        "x": 442.2564102564104,
+        "y": 642.8166666666665
+      },
+      "id": "LtaHQLkg7N87XTpz",
+      "inputs": {
+        "name": {
+          "value": "spell:cast"
+        },
+        "actor": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:actor"
+        },
+        "sources": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:sources"
+        },
+        "item": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:item"
+        },
+        "options": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:options"
+        },
+        "await": {
+          "value": true
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "Rj9GiAdYwYA5AMbz:ins:in"
+        }
+      }
+    },
+    {
+      "type": "motion",
+      "position": {
+        "x": 798.5064102564107,
+        "y": 561.1666666666666
+      },
+      "id": "Rj9GiAdYwYA5AMbz",
+      "inputs": {
+        "target": {
+          "connection": "7DbhCA35lrGYKmg4:outputs:entry"
+        },
+        "item": {
+          "connection": "WhH3hzgZsrc51msl:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "NuR0ybWfG4GmTpEN:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:sources"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 642.777777777778,
+        "y": 562.4166666666666
+      },
+      "id": "7DbhCA35lrGYKmg4"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 646.527777777778,
+        "y": 602.1666666666665
+      },
+      "id": "WhH3hzgZsrc51msl"
+    },
+    {
+      "type": "motion-fade",
+      "state": "fadeTo",
+      "inputs": {
+        "motion": {
+          "connection": "Rj9GiAdYwYA5AMbz:outputs:motion"
+        },
+        "alpha": {
+          "value": 0
+        },
+        "ease": {
+          "value": "easeOutCubic"
+        },
+        "duration": {
+          "value": 250
+        }
+      },
+      "position": {
+        "x": 1094.9722222222222,
+        "y": 562.1777777777777
+      },
+      "id": "NuR0ybWfG4GmTpEN",
+      "outs": {
+        "out": {
+          "connection": "sBcEJh9fD4fFfuHP:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-effect",
+      "position": {
+        "x": 1336.0064102564102,
+        "y": 557.4166666666664
+      },
+      "id": "sBcEJh9fD4fFfuHP",
+      "inputs": {
+        "target": {
+          "connection": "RbzwzeXzkqgeI6HR:outputs:entry"
+        },
+        "file": {
+          "value": "jb2a.teleport.01.blue"
+        },
+        "item": {
+          "connection": "clbbxNaj5VQgw1uK:outputs:entry"
+        },
+        "persist": {
+          "value": false
+        },
+        "attachTo": {
+          "value": false
+        },
+        "scale": {
+          "value": 2
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "TUmQA54cup4P9jrr:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:sources"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1188.75,
+        "y": 479.36111111111086
+      },
+      "id": "RbzwzeXzkqgeI6HR"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1194.8611111111109,
+        "y": 520.7777777777776
+      },
+      "id": "clbbxNaj5VQgw1uK"
+    },
+    {
+      "type": "animation",
+      "position": {
+        "x": 2261.6730769230776,
+        "y": 558.6388888888889
+      },
+      "id": "f6vXIH0S1LXSUYvV",
+      "inputs": {
+        "target": {
+          "connection": "hy6A4LpYwrZurSht:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "J8dNCM3Y8zI3xbp8:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:sources"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 2059.972222222222,
+        "y": 507.80555555555543
+      },
+      "id": "hy6A4LpYwrZurSht"
+    },
+    {
+      "type": "anim-move",
+      "state": "teleportTo",
+      "inputs": {
+        "animation": {
+          "connection": "f6vXIH0S1LXSUYvV:outputs:animation"
+        },
+        "towards": {
+          "connection": "Ddfpd0nsmADfVtrE:outputs:entry"
+        },
+        "relativeToCenter": {
+          "value": true
+        }
+      },
+      "position": {
+        "x": 2337.3055555555557,
+        "y": 668.3999999999997
+      },
+      "id": "J8dNCM3Y8zI3xbp8",
+      "outs": {
+        "out": {
+          "connection": "1vPqfvJFCUrZhVmU:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "J8ZrRQH8lau8kCDm:outputs:positionName"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 2151.083333333333,
+        "y": 763.3611111111106
+      },
+      "id": "Ddfpd0nsmADfVtrE"
+    },
+    {
+      "type": "anim-flow",
+      "inputs": {
+        "animation": {
+          "connection": "J8dNCM3Y8zI3xbp8:outputs:animation"
+        },
+        "waitDelayMin": {
+          "value": 250
+        }
+      },
+      "position": {
+        "x": 2569.527777777777,
+        "y": 553.8333333333331
+      },
+      "id": "1vPqfvJFCUrZhVmU",
+      "outs": {
+        "out": {
+          "connection": "MPC3JU7pozD98T6O:ins:in"
+        }
+      }
+    },
+    {
+      "type": "get-quality",
+      "position": {
+        "x": 2890.561965811965,
+        "y": 555.861111111111
+      },
+      "id": "MPC3JU7pozD98T6O",
+      "outs": {
+        "low": {
+          "connection": "SiEfNj6lpu3Iy6gr:ins:in"
+        },
+        "medium": {
+          "connection": "SiEfNj6lpu3Iy6gr:ins:in"
+        },
+        "high": {
+          "connection": "SiEfNj6lpu3Iy6gr:ins:in"
+        },
+        "minimal": {
+          "connection": "TSAc4L5xKGyGEoqa:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-effect",
+      "position": {
+        "x": 3145.00641025641,
+        "y": 621.4166666666665
+      },
+      "id": "SiEfNj6lpu3Iy6gr",
+      "inputs": {
+        "file": {
+          "value": "jb2a.teleport.01.blue"
+        },
+        "persist": {
+          "value": false
+        },
+        "scale": {
+          "value": 2
+        },
+        "target": {
+          "connection": "leM48pFx5LPqAJXB:outputs:entry"
+        },
+        "item": {
+          "connection": "NqJ66bEYF2Vwa310:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "iDnRUtLmibbUOVYj:ins:in"
+        }
+      }
+    },
+    {
+      "type": "play",
+      "position": {
+        "x": 3717.2286324786305,
+        "y": 558.0833333333331
+      },
+      "id": "TSAc4L5xKGyGEoqa",
+      "inputs": {
+        "local": {
+          "value": true
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:sources"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 2987.7499999999986,
+        "y": 714.4722222222221
+      },
+      "id": "leM48pFx5LPqAJXB"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 3038.3055555555543,
+        "y": 811.4444444444443
+      },
+      "id": "NqJ66bEYF2Vwa310"
+    },
+    {
+      "type": "flow",
+      "inputs": {
+        "effect": {
+          "connection": "SiEfNj6lpu3Iy6gr:outputs:effect"
+        },
+        "delayMin": {
+          "value": 400
+        }
+      },
+      "position": {
+        "x": 3420.6388888888873,
+        "y": 621.6111111111111
+      },
+      "id": "iDnRUtLmibbUOVYj",
+      "outs": {
+        "out": {
+          "connection": "TSAc4L5xKGyGEoqa:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "GKlnegJ4I1qljK5Z:outputs:sources"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1483.6388888888878,
+        "y": 409.80555555555554
+      },
+      "id": "5Rhc5LzCAJucuE6r"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "J8ZrRQH8lau8kCDm:outputs:positionName"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1444.749999999999,
+        "y": 475.3611111111111
+      },
+      "id": "LiQxqDygSe1JH0q3"
+    },
+    {
+      "type": "crosshair",
+      "position": {
+        "x": 876.7539682539683,
+        "y": -37.175396825396206
+      },
+      "id": "4jgqWASjtPAXnSvg",
+      "inputs": {
+        "name": {
+          "value": "location"
+        }
+      },
+      "outs": {
+        "configure": {
+          "connection": "bdjOQQpX4yR3Gkdp:ins:in"
+        }
+      }
+    },
+    {
+      "type": "execute-script",
+      "custom": {
+        "inputs": {
+          "aQwZj6y5u9A7KcxY": {
+            "id": "aQwZj6y5u9A7KcxY",
+            "label": "Width",
+            "slug": "input",
+            "isArray": false,
+            "type": "number"
+          }
+        },
+        "outputs": {
+          "VFLdL7EFQNdHDqYW": {
+            "id": "VFLdL7EFQNdHDqYW",
+            "label": "Distance",
+            "slug": "output",
+            "isArray": false,
+            "type": "number"
+          },
+          "tHbI0ggY1VDLtn1N": {
+            "id": "tHbI0ggY1VDLtn1N",
+            "label": "Snap Position",
+            "slug": "output",
+            "isArray": false,
+            "type": "number"
+          }
+        }
+      },
+      "position": {
+        "x": 473.17704517704533,
+        "y": -19.275396825396513
+      },
+      "id": "HsP6GL2Wbv7l4sqG",
+      "inputs": {
+        "script": {
+          "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nreturn [\n  {type: \"number\", value: inputs[0] * canvas.grid.distance / 2},\n  {type: \"number\", value: inputs[0] % 2 === 0 ? CONST.GRID_SNAPPING_MODES.VERTEX : CONST.GRID_SNAPPING_MODES.CENTER}\n];"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "4jgqWASjtPAXnSvg:ins:in"
+        }
+      }
+    }
+  ],
+  "variables": {
+    "GKlnegJ4I1qljK5Z:outputs:item": {
+      "isArray": false,
+      "label": "Item",
+      "type": "item"
+    },
+    "J8ZrRQH8lau8kCDm:outputs:location": {
+      "isArray": false,
+      "label": "Crosshair",
+      "type": "point"
+    },
+    "TykluVfJBVeVnSqy:outputs:iobf39s0PofJOmyv": {
+      "isArray": false,
+      "label": "Rank",
+      "type": "number"
+    },
+    "TykluVfJBVeVnSqy:outputs:Lolq8bhGuz1JOepr": {
+      "isArray": false,
+      "label": "Range",
+      "type": "number"
+    },
+    "GKlnegJ4I1qljK5Z:outputs:sources": {
+      "isArray": true,
+      "label": "Sources",
+      "type": "target"
+    },
+    "J8ZrRQH8lau8kCDm:outputs:positionName": {
+      "isArray": false,
+      "label": "Position Name",
+      "type": "text"
+    }
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "id": "dwll9RZINJD87nuD",
+  "name": "Massacre",
+  "folder": "Spells",
+  "priority": 0,
+  "description": "<p>Generated from Massacre (Scene.pmB2ToOT5BvoDRSH.Token.BfaDoB8iBg51Pab1.Actor.g1ms3xQfS6Ws7KGD.Item.4CEJayeml26kCcJh).</p><p><strong>Trigger: <code>trove-template:massacre</code></strong></p>",
+  "nodes": [
+    {
+      "id": "d4qAslGUbT4EEfjq",
+      "position": {
+        "x": -1835.4007936507942,
+        "y": 192.96825396825386
+      },
+      "type": "animation-event",
+      "custom": {
+        "outputs": {
+          "ajxyrjCwnNS9Sjhw": {
+            "id": "ajxyrjCwnNS9Sjhw",
+            "input": "template",
+            "label": "Template",
+            "slug": "path",
+            "isArray": false,
+            "type": "region"
+          }
+        }
+      },
+      "inputs": {
+        "name": {
+          "value": "trove-template:massacre"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "H0oSJwIYQSgBHpgV:ins:in"
+        }
+      }
+    },
+    {
+      "type": "snd-flow",
+      "inputs": {
+        "preset": {
+          "value": "troveSound"
+        },
+        "sound": {
+          "connection": "QMsqMC7Lu7rPCitI:outputs:sound"
+        },
+        "delayMin": {
+          "value": 1100
+        }
+      },
+      "position": {
+        "x": -299.6190476190475,
+        "y": 193.84523809523864
+      },
+      "id": "FW8it69F5c0hPeDU",
+      "outs": {
+        "out": {
+          "connection": "eSR9yLxcfORvbLqW:ins:in"
+        }
+      }
+    },
+    {
+      "type": "execute-script",
+      "position": {
+        "x": -943.9047619047622,
+        "y": 191.04761904761892
+      },
+      "id": "5PisYYV93S1lo53x",
+      "custom": {
+        "inputs": {
+          "oZmUw9FZ6AFz12hi": {
+            "id": "oZmUw9FZ6AFz12hi",
+            "label": "Template",
+            "slug": "input",
+            "isArray": false,
+            "type": "any"
+          }
+        },
+        "outputs": {
+          "iKfTTrt5aSFXz6rP": {
+            "id": "iKfTTrt5aSFXz6rP",
+            "label": "Point",
+            "slug": "output",
+            "isArray": false,
+            "type": "point"
+          }
+        }
+      },
+      "inputs": {
+        "script": {
+          "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst template = inputs[0]\nreturn [{type: \"point\", value: template?.shapes?.[0]?.center}];"
+        },
+        "oZmUw9FZ6AFz12hi": {
+          "connection": "d4qAslGUbT4EEfjq:outputs:ajxyrjCwnNS9Sjhw"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "QMsqMC7Lu7rPCitI:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-template",
+      "position": {
+        "x": 287.66666666666686,
+        "y": 220.3333333333336
+      },
+      "id": "9gbW4ZSB099eHyqt",
+      "inputs": {
+        "item": {
+          "connection": "d4qAslGUbT4EEfjq:outputs:item"
+        },
+        "template": {
+          "connection": "d4qAslGUbT4EEfjq:outputs:ajxyrjCwnNS9Sjhw"
+        },
+        "scale": {
+          "value": 1.1
+        },
+        "file": {
+          "value": "jb2a.ranged.beam.002.01.orange"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "97BGk0tRXvPsl4jt:ins:in"
+        }
+      }
+    },
+    {
+      "type": "file",
+      "inputs": {
+        "file": {
+          "value": "jb2a.ranged.beam.002.01.orange"
+        },
+        "effect": {
+          "connection": "9gbW4ZSB099eHyqt:outputs:effect"
+        }
+      },
+      "position": {
+        "x": 519.5555555555559,
+        "y": 223.88888888888903
+      },
+      "id": "97BGk0tRXvPsl4jt",
+      "outs": {
+        "out": {
+          "connection": "rOWJW054ggraMBDU:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-sound",
+      "position": {
+        "x": -582.3690476190484,
+        "y": 192.01190476190516
+      },
+      "id": "QMsqMC7Lu7rPCitI",
+      "inputs": {
+        "file": {
+          "value": "ggg-sfx.magic.occult.cast.ghostly.01.06"
+        },
+        "location": {
+          "connection": "5PisYYV93S1lo53x:outputs:iKfTTrt5aSFXz6rP"
+        },
+        "item": {
+          "connection": "JgUIrDfVqs8dhQaC:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "FW8it69F5c0hPeDU:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "d4qAslGUbT4EEfjq:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": -707.3690476190475,
+        "y": 337.01190476190516
+      },
+      "id": "JgUIrDfVqs8dhQaC"
+    },
+    {
+      "type": "style",
+      "inputs": {
+        "filterType": {
+          "value": "ColorMatrix"
+        },
+        "filterData": {
+          "value": "{\n  \"brightness\": 0.7,\n  \"hue\": 155\n}"
+        },
+        "effect": {
+          "connection": "97BGk0tRXvPsl4jt:outputs:effect"
+        }
+      },
+      "position": {
+        "x": 764.0476190476192,
+        "y": 222.36904761904816
+      },
+      "id": "rOWJW054ggraMBDU",
+      "outs": {
+        "out": {
+          "connection": "cmEEZET8PV9IKdJC:ins:in"
+        }
+      }
+    },
+    {
+      "type": "play",
+      "position": {
+        "x": 2064.2284099882536,
+        "y": 207.24995636940037
+      },
+      "id": "0wiJyV5VjxVE7hnf",
+      "inputs": {
+        "preload": {
+          "value": true
+        },
+        "local": {
+          "value": true
+        }
+      }
+    },
+    {
+      "type": "style",
+      "inputs": {
+        "effect": {
+          "connection": "rOWJW054ggraMBDU:outputs:effect"
+        },
+        "filterType": {
+          "value": "Glow"
+        },
+        "filterData": {
+          "value": "{\n  \"distance\": 10,\n  \"color\": \"#61FFB3\",\n  \"quality\": 0.4\n}"
+        }
+      },
+      "position": {
+        "x": 998.3650793650794,
+        "y": 218.55158730158746
+      },
+      "id": "cmEEZET8PV9IKdJC",
+      "outs": {
+        "out": {
+          "connection": "9Pb5OAwyF9sMI3Sv:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-sound",
+      "position": {
+        "x": -578.0833333333342,
+        "y": 664.8690476190479
+      },
+      "id": "eSR9yLxcfORvbLqW",
+      "inputs": {
+        "file": {
+          "value": "ggg-sfx.magic.earth.earthquake.distant.long.01"
+        },
+        "location": {
+          "connection": "5PisYYV93S1lo53x:outputs:iKfTTrt5aSFXz6rP"
+        },
+        "item": {
+          "connection": "nQavB80M08SwkuXF:outputs:entry"
+        },
+        "volume": {
+          "value": 1
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "Cj5eSiS6TTjVb565:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "d4qAslGUbT4EEfjq:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": -688.2420634920628,
+        "y": 799.1190476190477
+      },
+      "id": "nQavB80M08SwkuXF"
+    },
+    {
+      "type": "snd-timing",
+      "state": "milliseconds",
+      "inputs": {
+        "duration": {
+          "value": 3100
+        },
+        "sound": {
+          "connection": "Cj5eSiS6TTjVb565:outputs:sound"
+        }
+      },
+      "position": {
+        "x": -22.750000000000227,
+        "y": 662.4
+      },
+      "id": "VKRsmftkGdroBfz1",
+      "outs": {
+        "out": {
+          "connection": "jRj9MerpF1cmBaVY:ins:in"
+        }
+      }
+    },
+    {
+      "type": "snd-volume",
+      "inputs": {
+        "sound": {
+          "connection": "VKRsmftkGdroBfz1:outputs:sound"
+        },
+        "fadeOutDuration": {
+          "value": 500
+        },
+        "fadeInDuration": {
+          "value": 500
+        },
+        "fadeInEase": {
+          "value": "easeOutCubic"
+        }
+      },
+      "position": {
+        "x": -14.416666666666742,
+        "y": 847.1666666666666
+      },
+      "id": "jRj9MerpF1cmBaVY",
+      "outs": {
+        "out": {
+          "connection": "9gbW4ZSB099eHyqt:ins:in"
+        }
+      }
+    },
+    {
+      "type": "snd-flow",
+      "inputs": {
+        "preset": {
+          "value": "troveSound"
+        },
+        "sound": {
+          "connection": "eSR9yLxcfORvbLqW:outputs:sound"
+        },
+        "delayMin": {
+          "value": 500
+        }
+      },
+      "position": {
+        "x": -301.6190476190475,
+        "y": 663.8452380952386
+      },
+      "id": "Cj5eSiS6TTjVb565",
+      "outs": {
+        "out": {
+          "connection": "VKRsmftkGdroBfz1:ins:in"
+        }
+      }
+    },
+    {
+      "type": "canvas-pan",
+      "position": {
+        "x": 1232.367521367522,
+        "y": 208.72222222222223
+      },
+      "id": "9Pb5OAwyF9sMI3Sv",
+      "outs": {
+        "out": {
+          "connection": "mn9fm40wFKW2oMDN:ins:in"
+        }
+      }
+    },
+    {
+      "type": "pan-control",
+      "inputs": {
+        "canvasPan": {
+          "connection": "9Pb5OAwyF9sMI3Sv:outputs:canvasPan"
+        },
+        "shake": {
+          "value": true
+        },
+        "shakeDuration": {
+          "value": 1600
+        },
+        "shakeFadeIn": {
+          "value": 200
+        },
+        "shakeFadeOut": {
+          "value": 500
+        },
+        "shakeStrength": {
+          "value": 5
+        },
+        "shakeRotation": {
+          "value": false
+        }
+      },
+      "position": {
+        "x": 1545.1111111111118,
+        "y": 209.36111111111126
+      },
+      "id": "mn9fm40wFKW2oMDN",
+      "outs": {
+        "out": {
+          "connection": "rDg4JjVqT0gMILPH:ins:in"
+        }
+      }
+    },
+    {
+      "type": "pan-flow",
+      "inputs": {
+        "canvasPan": {
+          "connection": "mn9fm40wFKW2oMDN:outputs:canvasPan"
+        },
+        "delayMin": {
+          "value": 1100
+        }
+      },
+      "position": {
+        "x": 1784.8888888888894,
+        "y": 204.80555555555566
+      },
+      "id": "rDg4JjVqT0gMILPH",
+      "outs": {
+        "out": {
+          "connection": "0wiJyV5VjxVE7hnf:ins:in"
+        }
+      }
+    },
+    {
+      "type": "get-quality",
+      "position": {
+        "x": -1582.0769230769229,
+        "y": 193.5
+      },
+      "id": "H0oSJwIYQSgBHpgV",
+      "outs": {
+        "minimal": {
+          "connection": "5PisYYV93S1lo53x:ins:in"
+        },
+        "low": {
+          "connection": "UwiTC1g2UdAaZEag:ins:in"
+        },
+        "medium": {
+          "connection": "UwiTC1g2UdAaZEag:ins:in"
+        },
+        "high": {
+          "connection": "UwiTC1g2UdAaZEag:ins:in"
+        }
+      }
+    },
+    {
+      "type": "execute-animation",
+      "custom": {
+        "inputs": {
+          "G5gmR3icOWjgdiv2": {
+            "id": "G5gmR3icOWjgdiv2",
+            "label": "Template",
+            "slug": "input",
+            "isArray": false,
+            "type": "any"
+          }
+        }
+      },
+      "position": {
+        "x": -1344.0769230769229,
+        "y": 268.4
+      },
+      "id": "UwiTC1g2UdAaZEag",
+      "inputs": {
+        "name": {
+          "value": "spell:cast"
+        },
+        "G5gmR3icOWjgdiv2": {
+          "connection": "d4qAslGUbT4EEfjq:outputs:ajxyrjCwnNS9Sjhw"
+        },
+        "options": {
+          "connection": "d4qAslGUbT4EEfjq:outputs:options"
+        },
+        "item": {
+          "connection": "d4qAslGUbT4EEfjq:outputs:item"
+        },
+        "sources": {
+          "connection": "d4qAslGUbT4EEfjq:outputs:sources"
+        },
+        "actor": {
+          "connection": "d4qAslGUbT4EEfjq:outputs:actor"
+        },
+        "await": {
+          "value": true
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "5PisYYV93S1lo53x:ins:in"
+        }
+      }
+    }
+  ],
+  "variables": {
+    "d4qAslGUbT4EEfjq:outputs:item": {
+      "isArray": false,
+      "label": "Item",
+      "type": "item"
+    }
+  }
+}

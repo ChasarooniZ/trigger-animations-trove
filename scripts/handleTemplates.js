@@ -64,6 +64,18 @@ const templates = [
     },
   },
   {
+    id: "trove-teleport",
+    label: "Trove: Teleport",
+    hint: "Prompt teleport location, then effect on Source token and quality gated effect on landing location",
+    prefixes: ["spell"],
+    build: (ctx) => {
+      return createAnimation({
+        templateString: TEMPLATES.TELEPORT,
+        ctx,
+      });
+    },
+  },
+  {
     id: "trove-template-burst-emanation",
     label: "Trove: Template (Burst/Cone/Emanation/Line)",
     hint: "Effect on the template compatible with Trigger Animation Trove",

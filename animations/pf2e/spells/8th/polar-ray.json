@@ -1,0 +1,383 @@
+{
+  "id": "mJ0cUmISsEdGoCHc",
+  "name": "Polar Ray",
+  "folder": "Spells",
+  "priority": 0,
+  "description": "<p>Created by @Chasarooni</p>",
+  "nodes": [
+    {
+      "id": "yeP10dJ55IcTEyTR",
+      "position": {
+        "x": -374.9206349206347,
+        "y": 190.2698412698412
+      },
+      "type": "animation-event",
+      "custom": {
+        "outputs": {
+          "QOT13U4pZhHZ3D3r": {
+            "id": "QOT13U4pZhHZ3D3r",
+            "label": "Outcome",
+            "slug": "path",
+            "isArray": false,
+            "type": "text"
+          }
+        }
+      },
+      "inputs": {
+        "name": {
+          "value": "trove-attack:polar-ray"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "61T1Uq1avl3Wt987:ins:in"
+        }
+      }
+    },
+    {
+      "type": "file",
+      "inputs": {
+        "file": {
+          "value": "jb2a.ray_of_frost.blue"
+        },
+        "effect": {
+          "connection": "hLUjq0EO56SBNDIG:outputs:effect"
+        }
+      },
+      "position": {
+        "x": 2173.9895198537656,
+        "y": 402.7262969565254
+      },
+      "id": "W8E7rk1GHlCcHLN3"
+    },
+    {
+      "type": "massloop",
+      "position": {
+        "x": 433.09950036400176,
+        "y": 205.16931228060497
+      },
+      "id": "QI1GSV5ed9Ao7Qmg",
+      "inputs": {
+        "sources": {
+          "connection": "yeP10dJ55IcTEyTR:outputs:sources"
+        },
+        "targets": {
+          "connection": "yeP10dJ55IcTEyTR:outputs:targets"
+        }
+      },
+      "outs": {
+        "outAfter": {
+          "connection": "f64oXtj1vscr5J8D:ins:in"
+        },
+        "out": {
+          "connection": "O4f8Dbisc5E7lQfu:ins:in"
+        }
+      }
+    },
+    {
+      "type": "file",
+      "inputs": {
+        "file": {
+          "value": "jb2a.ray_of_frost.blueyellow"
+        },
+        "effect": {
+          "connection": "hLUjq0EO56SBNDIG:outputs:effect"
+        }
+      },
+      "position": {
+        "x": 2154.1323769966225,
+        "y": 207.6905826708114
+      },
+      "id": "XGMerIalF1Ab1PU9"
+    },
+    {
+      "type": "module-enabled",
+      "position": {
+        "x": 1840.1057065611171,
+        "y": 221.5304153105874
+      },
+      "id": "NTte8RQpbbmfIvDW",
+      "inputs": {
+        "module": {
+          "value": "jb2a_patreon"
+        }
+      },
+      "outs": {
+        "true": {
+          "connection": "XGMerIalF1Ab1PU9:ins:in"
+        },
+        "false": {
+          "connection": "W8E7rk1GHlCcHLN3:ins:in"
+        }
+      }
+    },
+    {
+      "type": "snd-flow",
+      "inputs": {
+        "preset": {
+          "value": "troveSound"
+        },
+        "sound": {
+          "connection": "O4f8Dbisc5E7lQfu:outputs:sound"
+        }
+      },
+      "position": {
+        "x": 1133.3016772570886,
+        "y": 196.12565340582614
+      },
+      "id": "Uh7xURXMhzBhUfd0",
+      "outs": {
+        "out": {
+          "connection": "hLUjq0EO56SBNDIG:ins:in"
+        }
+      }
+    },
+    {
+      "type": "play",
+      "position": {
+        "x": 867.879120879121,
+        "y": 602.4010989010992
+      },
+      "id": "f64oXtj1vscr5J8D",
+      "inputs": {
+        "preload": {
+          "value": true
+        },
+        "local": {
+          "value": true
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "yeP10dJ55IcTEyTR:outputs:QOT13U4pZhHZ3D3r"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1413.0393772893767,
+        "y": 397.0677655677657
+      },
+      "id": "zeuroDYBqCciJIpl"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "QI1GSV5ed9Ao7Qmg:outputs:source"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 738.495726495727,
+        "y": 266.4685592185597
+      },
+      "id": "LQ6CBz6za9FUMpZA"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "QI1GSV5ed9Ao7Qmg:outputs:target"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 740.745726495727,
+        "y": 306.7185592185599
+      },
+      "id": "Q8VVMFKHWR5tA88f"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "QI1GSV5ed9Ao7Qmg:outputs:target"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1419.861111111111,
+        "y": 312.05555555555543
+      },
+      "id": "CTuJeveLwEXV6nTo"
+    },
+    {
+      "type": "ez-sound",
+      "position": {
+        "x": 854.1111111111113,
+        "y": 197.22222222222263
+      },
+      "id": "O4f8Dbisc5E7lQfu",
+      "inputs": {
+        "file": {
+          "value": "ggg-sfx.magic.ice.cast.general.04"
+        },
+        "location": {
+          "connection": "LQ6CBz6za9FUMpZA:outputs:entry"
+        },
+        "moveTowards": {
+          "connection": "Q8VVMFKHWR5tA88f:outputs:entry"
+        },
+        "item": {
+          "connection": "H6zFY0piid5yS4vH:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "Uh7xURXMhzBhUfd0:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-ranged",
+      "position": {
+        "x": 1531,
+        "y": 209
+      },
+      "id": "hLUjq0EO56SBNDIG",
+      "inputs": {
+        "outcome": {
+          "connection": "zeuroDYBqCciJIpl:outputs:entry"
+        },
+        "target": {
+          "connection": "CTuJeveLwEXV6nTo:outputs:entry"
+        },
+        "source": {
+          "connection": "7MqJzcvl7z8RKlVo:outputs:entry"
+        },
+        "item": {
+          "connection": "ODgKzN8KdhMU735E:outputs:entry"
+        },
+        "waitUntilFinished": {
+          "value": true
+        },
+        "waitDelay": {
+          "value": -1600
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "NTte8RQpbbmfIvDW:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "QI1GSV5ed9Ao7Qmg:outputs:source"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1420.5555555555554,
+        "y": 270.6666666666665
+      },
+      "id": "7MqJzcvl7z8RKlVo"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "yeP10dJ55IcTEyTR:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1423.222222222222,
+        "y": 354.44444444444434
+      },
+      "id": "ODgKzN8KdhMU735E"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "yeP10dJ55IcTEyTR:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 744.3968253968255,
+        "y": 346.4007936507942
+      },
+      "id": "H6zFY0piid5yS4vH"
+    },
+    {
+      "type": "get-quality",
+      "position": {
+        "x": -139.21978021977998,
+        "y": 187.92857142857144
+      },
+      "id": "61T1Uq1avl3Wt987",
+      "outs": {
+        "low": {
+          "connection": "V20zmqcmRKTgYz64:ins:in"
+        },
+        "medium": {
+          "connection": "V20zmqcmRKTgYz64:ins:in"
+        },
+        "high": {
+          "connection": "V20zmqcmRKTgYz64:ins:in"
+        },
+        "minimal": {
+          "connection": "QI1GSV5ed9Ao7Qmg:ins:in"
+        }
+      }
+    },
+    {
+      "type": "execute-animation",
+      "position": {
+        "x": 87.92307692307713,
+        "y": 268.6857142857142
+      },
+      "id": "V20zmqcmRKTgYz64",
+      "inputs": {
+        "name": {
+          "value": "spell:cast"
+        },
+        "actor": {
+          "connection": "yeP10dJ55IcTEyTR:outputs:actor"
+        },
+        "sources": {
+          "connection": "yeP10dJ55IcTEyTR:outputs:sources"
+        },
+        "targets": {
+          "connection": "yeP10dJ55IcTEyTR:outputs:targets"
+        },
+        "item": {
+          "connection": "yeP10dJ55IcTEyTR:outputs:item"
+        },
+        "options": {
+          "connection": "yeP10dJ55IcTEyTR:outputs:options"
+        },
+        "await": {
+          "value": true
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "QI1GSV5ed9Ao7Qmg:ins:in"
+        }
+      }
+    }
+  ],
+  "variables": {
+    "yeP10dJ55IcTEyTR:outputs:QOT13U4pZhHZ3D3r": {
+      "isArray": false,
+      "label": "Outcome",
+      "type": "text"
+    },
+    "QI1GSV5ed9Ao7Qmg:outputs:source": {
+      "isArray": false,
+      "label": "Source",
+      "type": "target"
+    },
+    "QI1GSV5ed9Ao7Qmg:outputs:target": {
+      "isArray": false,
+      "label": "Target",
+      "type": "target"
+    },
+    "yeP10dJ55IcTEyTR:outputs:item": {
+      "isArray": false,
+      "label": "Item",
+      "type": "item"
+    }
+  }
+}
