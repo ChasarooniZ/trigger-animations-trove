@@ -158,7 +158,7 @@
       },
       "inputs": {
         "script": {
-          "value": "const item = inputs[0];\nconst isCaster = !item?.flags?.pf2e?.aura;\nreturn [{ type: \"boolean\", value: isCaster }];"
+          "value": "const item = inputs[0];\nconst isCaster = !item?.flags?.system?.aura;\nreturn [{ type: \"boolean\", value: isCaster }];"
         },
         "eabe0b5643a9fec0": {
           "connection": "5639b2b8816d8e8c:outputs:entry"

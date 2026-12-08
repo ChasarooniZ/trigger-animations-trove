@@ -1453,4 +1453,808 @@ export const TEMPLATES = {
       },
     }),
   },
+  TELEPORT: {
+    nodes: [
+      {
+        id: "GKlnegJ4I1qljK5Z",
+        position: {
+          x: -547.8888888888886,
+          y: 146.33333333333343,
+        },
+        type: "animation-event",
+        inputs: {
+          name: {
+            value: "spell:test",
+          },
+        },
+        outs: {
+          out: {
+            connection: "TykluVfJBVeVnSqy:ins:in",
+          },
+        },
+      },
+      {
+        type: "snd-flow",
+        inputs: {
+          preset: {
+            value: "troveSound",
+          },
+          sound: {
+            connection: "TUmQA54cup4P9jrr:outputs:sound",
+          },
+        },
+        position: {
+          x: 650.0833333333337,
+          y: 584.6111111111112,
+        },
+        id: "Q0PpCIQXmPpwHtRP",
+        outs: {
+          out: {
+            connection: "sBcEJh9fD4fFfuHP:ins:in",
+          },
+        },
+      },
+      {
+        type: "ez-sound",
+        position: {
+          x: 367.3333333333335,
+          y: 582.7777777777777,
+        },
+        id: "TUmQA54cup4P9jrr",
+        inputs: {
+          file: {
+            value: "ggg-sfx.magic.arcane.cast.general.01.01",
+          },
+          item: {
+            connection: "yGWhjqiP4IN7UdqV:outputs:entry",
+          },
+          location: {
+            connection: "5Rhc5LzCAJucuE6r:outputs:entry",
+          },
+          moveTowards: {
+            connection: "LiQxqDygSe1JH0q3:outputs:entry",
+          },
+        },
+        outs: {
+          out: {
+            connection: "Q0PpCIQXmPpwHtRP:ins:in",
+          },
+        },
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "GKlnegJ4I1qljK5Z:outputs:item",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 257.7777777777778,
+          y: 721.4166666666665,
+        },
+        id: "yGWhjqiP4IN7UdqV",
+      },
+      {
+        type: "crosshair",
+        position: {
+          x: -99.8269230769231,
+          y: 138.14999999999998,
+        },
+        id: "J8ZrRQH8lau8kCDm",
+        outs: {
+          configure: {
+            connection: "cGflmjKnHRUL3qZK:ins:in",
+          },
+          placed: {
+            connection: "TUmQA54cup4P9jrr:ins:in",
+          },
+        },
+        inputs: {
+          name: {
+            value: "location",
+          },
+        },
+      },
+      {
+        type: "cross-appearance",
+        position: {
+          x: 1028.4468864468863,
+          y: -22.202380952381304,
+        },
+        id: "bdjOQQpX4yR3Gkdp",
+        inputs: {
+          label: {
+            value: "Teleport Location",
+          },
+          texture: {
+            connection: "cGflmjKnHRUL3qZK:outputs:n5rZQVrWYISTGnrn",
+          },
+          labelDy: {
+            value: 40,
+          },
+          crosshair: {
+            connection: "p0kWidtI2XBCnqBq:outputs:crosshair",
+          },
+        },
+        outs: {
+          out: {
+            connection: "f71iEBlPDFv3K79c:ins:in",
+          },
+        },
+      },
+      {
+        type: "extract-actor",
+        custom: {
+          outputs: {
+            n5rZQVrWYISTGnrn: {
+              id: "n5rZQVrWYISTGnrn",
+              input: "prototypeToken.texture.src",
+              label: "Texture",
+              slug: "path",
+              isArray: false,
+              type: "text",
+            },
+            EJj9NwCpgiYOgyrv: {
+              id: "EJj9NwCpgiYOgyrv",
+              input: "prototypeToken.width",
+              label: "Width",
+              slug: "path",
+              isArray: false,
+              type: "number",
+            },
+          },
+        },
+        position: {
+          x: 234.83333333333394,
+          y: 2.2737367544323206e-13,
+        },
+        id: "cGflmjKnHRUL3qZK",
+        inputs: {
+          input: {
+            connection: "GKlnegJ4I1qljK5Z:outputs:sources",
+          },
+        },
+        outs: {
+          out: {
+            connection: "HsP6GL2Wbv7l4sqG:ins:in",
+          },
+        },
+      },
+      {
+        type: "extract-item",
+        custom: {
+          outputs: {
+            iobf39s0PofJOmyv: {
+              id: "iobf39s0PofJOmyv",
+              input: "rank",
+              label: "Rank",
+              slug: "path",
+              isArray: false,
+              type: "number",
+            },
+            Lolq8bhGuz1JOepr: {
+              id: "Lolq8bhGuz1JOepr",
+              input: "range.max",
+              label: "Range",
+              slug: "path",
+              isArray: false,
+              type: "number",
+            },
+          },
+        },
+        position: {
+          x: -313.8824786324776,
+          y: 155.42777777777786,
+        },
+        id: "TykluVfJBVeVnSqy",
+        inputs: {
+          input: {
+            connection: "GKlnegJ4I1qljK5Z:outputs:item",
+          },
+        },
+        outs: {
+          out: {
+            connection: "J8ZrRQH8lau8kCDm:ins:in",
+          },
+        },
+      },
+      {
+        type: "cross-behavior",
+        inputs: {
+          showRange: {
+            value: true,
+          },
+          crosshair: {
+            connection: "bdjOQQpX4yR3Gkdp:outputs:crosshair",
+          },
+          location: {
+            connection: "dUxgJv3aFaFCHL5L:outputs:entry",
+          },
+          limitMaxRange: {
+            connection: "HtNFHUumNtlkBakr:outputs:entry",
+          },
+        },
+        position: {
+          x: 1530.1396103896122,
+          y: -22.002164502163907,
+        },
+        id: "VgGjz6XcN4c2A0Aw",
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "GKlnegJ4I1qljK5Z:outputs:sources",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 1369.9350649350658,
+          y: -63.45670995670952,
+        },
+        id: "dUxgJv3aFaFCHL5L",
+      },
+      {
+        type: "ez-effect",
+        position: {
+          x: 1029.0064102564102,
+          y: 575.4166666666664,
+        },
+        id: "sBcEJh9fD4fFfuHP",
+        inputs: {
+          target: {
+            connection: "RbzwzeXzkqgeI6HR:outputs:entry",
+          },
+          file: {
+            value: "jb2a.misty_step.02.blue",
+          },
+          item: {
+            connection: "clbbxNaj5VQgw1uK:outputs:entry",
+          },
+          persist: {
+            value: false,
+          },
+          attachTo: {
+            value: false,
+          },
+          scale: {
+            value: 2,
+          },
+          waitUntilFinished: {
+            value: true,
+          },
+          waitDelay: {
+            value: -3300,
+          },
+        },
+        outs: {
+          out: {
+            connection: "f6vXIH0S1LXSUYvV:ins:in",
+          },
+        },
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "GKlnegJ4I1qljK5Z:outputs:sources",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 889.75,
+          y: 635.3611111111109,
+        },
+        id: "RbzwzeXzkqgeI6HR",
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "GKlnegJ4I1qljK5Z:outputs:item",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 919.8611111111109,
+          y: 764.7777777777776,
+        },
+        id: "clbbxNaj5VQgw1uK",
+      },
+      {
+        type: "animation",
+        position: {
+          x: 1453.6730769230776,
+          y: 570.6388888888889,
+        },
+        id: "f6vXIH0S1LXSUYvV",
+        inputs: {
+          target: {
+            connection: "hy6A4LpYwrZurSht:outputs:entry",
+          },
+        },
+        outs: {
+          out: {
+            connection: "J8dNCM3Y8zI3xbp8:ins:in",
+          },
+        },
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "GKlnegJ4I1qljK5Z:outputs:sources",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 1251.9722222222222,
+          y: 519.8055555555554,
+        },
+        id: "hy6A4LpYwrZurSht",
+      },
+      {
+        type: "anim-move",
+        state: "teleportTo",
+        inputs: {
+          animation: {
+            connection: "f6vXIH0S1LXSUYvV:outputs:animation",
+          },
+          towards: {
+            connection: "Ddfpd0nsmADfVtrE:outputs:entry",
+          },
+          relativeToCenter: {
+            value: true,
+          },
+        },
+        position: {
+          x: 1529.3055555555557,
+          y: 680.3999999999997,
+        },
+        id: "J8dNCM3Y8zI3xbp8",
+        outs: {
+          out: {
+            connection: "1vPqfvJFCUrZhVmU:ins:in",
+          },
+        },
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "J8ZrRQH8lau8kCDm:outputs:positionName",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 1343.083333333333,
+          y: 775.3611111111106,
+        },
+        id: "Ddfpd0nsmADfVtrE",
+      },
+      {
+        type: "anim-flow",
+        inputs: {
+          animation: {
+            connection: "J8dNCM3Y8zI3xbp8:outputs:animation",
+          },
+          waitDelayMin: {
+            value: 250,
+          },
+        },
+        position: {
+          x: 1761.527777777777,
+          y: 565.8333333333331,
+        },
+        id: "1vPqfvJFCUrZhVmU",
+        outs: {
+          out: {
+            connection: "MPC3JU7pozD98T6O:ins:in",
+          },
+        },
+      },
+      {
+        type: "get-quality",
+        position: {
+          x: 2026.371489621489,
+          y: 562.3849206349207,
+        },
+        id: "MPC3JU7pozD98T6O",
+        outs: {
+          low: {
+            connection: "SiEfNj6lpu3Iy6gr:ins:in",
+          },
+          medium: {
+            connection: "SiEfNj6lpu3Iy6gr:ins:in",
+          },
+          high: {
+            connection: "SiEfNj6lpu3Iy6gr:ins:in",
+          },
+          minimal: {
+            connection: "TSAc4L5xKGyGEoqa:ins:in",
+          },
+        },
+      },
+      {
+        type: "ez-effect",
+        position: {
+          x: 2280.815934065934,
+          y: 627.9404761904763,
+        },
+        id: "SiEfNj6lpu3Iy6gr",
+        inputs: {
+          file: {
+            value: "jb2a.misty_step.01.blue",
+          },
+          persist: {
+            value: false,
+          },
+          scale: {
+            value: 2,
+          },
+          target: {
+            connection: "leM48pFx5LPqAJXB:outputs:entry",
+          },
+          item: {
+            connection: "NqJ66bEYF2Vwa310:outputs:entry",
+          },
+        },
+        outs: {
+          out: {
+            connection: "iDnRUtLmibbUOVYj:ins:in",
+          },
+        },
+      },
+      {
+        type: "play",
+        position: {
+          x: 3706.8260350760347,
+          y: 548.6374458874462,
+        },
+        id: "TSAc4L5xKGyGEoqa",
+        inputs: {
+          local: {
+            value: true,
+          },
+        },
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "GKlnegJ4I1qljK5Z:outputs:sources",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 2123.559523809523,
+          y: 720.9960317460318,
+        },
+        id: "leM48pFx5LPqAJXB",
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "GKlnegJ4I1qljK5Z:outputs:item",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 2169.1150793650786,
+          y: 817.9682539682541,
+        },
+        id: "NqJ66bEYF2Vwa310",
+      },
+      {
+        type: "flow",
+        inputs: {
+          effect: {
+            connection: "SiEfNj6lpu3Iy6gr:outputs:effect",
+          },
+          delayMin: {
+            value: 400,
+          },
+        },
+        position: {
+          x: 2556.4484126984116,
+          y: 628.1349206349208,
+        },
+        id: "iDnRUtLmibbUOVYj",
+        outs: {
+          out: {
+            connection: "syUPq1rgNDUarcwv:ins:in",
+          },
+        },
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "GKlnegJ4I1qljK5Z:outputs:sources",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 232.63888888888778,
+          y: 631.8055555555557,
+        },
+        id: "5Rhc5LzCAJucuE6r",
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "J8ZrRQH8lau8kCDm:outputs:positionName",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 203.7499999999991,
+          y: 671.3611111111111,
+        },
+        id: "LiQxqDygSe1JH0q3",
+      },
+      {
+        type: "execute-script",
+        custom: {
+          inputs: {
+            aQwZj6y5u9A7KcxY: {
+              id: "aQwZj6y5u9A7KcxY",
+              label: "Width",
+              slug: "input",
+              isArray: false,
+              type: "number",
+            },
+          },
+          outputs: {
+            VFLdL7EFQNdHDqYW: {
+              id: "VFLdL7EFQNdHDqYW",
+              label: "Distance",
+              slug: "output",
+              isArray: false,
+              type: "number",
+            },
+            tHbI0ggY1VDLtn1N: {
+              id: "tHbI0ggY1VDLtn1N",
+              label: "Snap Position",
+              slug: "output",
+              isArray: false,
+              type: "number",
+            },
+          },
+        },
+        position: {
+          x: 471.92704517704533,
+          y: -20.525396825396456,
+        },
+        id: "HsP6GL2Wbv7l4sqG",
+        inputs: {
+          script: {
+            value:
+              '/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: "number", value: x + y}];\n */\nreturn [\n  {type: "number", value: inputs[0] * canvas.grid.distance / 2},\n  {type: "number", value: inputs[0] % 2 === 0 ? CONST.GRID_SNAPPING_MODES.VERTEX : CONST.GRID_SNAPPING_MODES.CENTER}\n];',
+          },
+          aQwZj6y5u9A7KcxY: {
+            connection: "cGflmjKnHRUL3qZK:outputs:EJj9NwCpgiYOgyrv",
+          },
+        },
+        outs: {
+          out: {
+            connection: "p0kWidtI2XBCnqBq:ins:in",
+          },
+        },
+      },
+      {
+        type: "cross-shape",
+        inputs: {
+          crosshair: {
+            connection: "J8ZrRQH8lau8kCDm:outputs:crosshair",
+          },
+          distance: {
+            connection: "HsP6GL2Wbv7l4sqG:outputs:VFLdL7EFQNdHDqYW",
+          },
+          snapPosition: {
+            connection: "HsP6GL2Wbv7l4sqG:outputs:tHbI0ggY1VDLtn1N",
+          },
+        },
+        position: {
+          x: 781.0000000000005,
+          y: -21.25,
+        },
+        id: "p0kWidtI2XBCnqBq",
+        outs: {
+          out: {
+            connection: "bdjOQQpX4yR3Gkdp:ins:in",
+          },
+        },
+      },
+      {
+        type: "compare-numbers",
+        position: {
+          x: 1278.8776223776226,
+          y: -11.227272727272918,
+        },
+        id: "f71iEBlPDFv3K79c",
+        inputs: {
+          a: {
+            connection: "EUQk32iIBvlOA8iu:outputs:entry",
+          },
+          compare: {
+            value: "gt",
+          },
+        },
+        outs: {
+          true: {
+            connection: "VgGjz6XcN4c2A0Aw:ins:in",
+          },
+        },
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "TykluVfJBVeVnSqy:outputs:Lolq8bhGuz1JOepr",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 1135.409090909091,
+          y: -60.4318181818183,
+        },
+        id: "EUQk32iIBvlOA8iu",
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "TykluVfJBVeVnSqy:outputs:Lolq8bhGuz1JOepr",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 1408.1363636363635,
+          y: 213.20454545454527,
+        },
+        id: "HtNFHUumNtlkBakr",
+      },
+      {
+        type: "motion",
+        position: {
+          x: 2818.8278388278395,
+          y: 635.0238095238096,
+        },
+        id: "syUPq1rgNDUarcwv",
+        outs: {
+          out: {
+            connection: "R9yFlDxFXK5KOgug:ins:in",
+          },
+        },
+        inputs: {
+          target: {
+            connection: "0IqUV11erhkGvDZY:outputs:entry",
+          },
+          item: {
+            connection: "rNgJO6daszg02zD8:outputs:entry",
+          },
+          name: {
+            value: "Invisible Till Land",
+          },
+        },
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "GKlnegJ4I1qljK5Z:outputs:sources",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 2672.682539682541,
+          y: 531.1746031746038,
+        },
+        id: "0IqUV11erhkGvDZY",
+      },
+      {
+        inputs: {
+          entry: {
+            connection: "GKlnegJ4I1qljK5Z:outputs:item",
+          },
+        },
+        type: "__variable_getter__",
+        position: {
+          x: 2682.68253968254,
+          y: 574.8134920634926,
+        },
+        id: "rNgJO6daszg02zD8",
+      },
+      {
+        type: "motion-fade",
+        position: {
+          x: 3415.6370851370857,
+          y: 624.5937950937954,
+        },
+        id: "qIgB63ARIjEwoQDE",
+        inputs: {
+          motion: {
+            connection: "syUPq1rgNDUarcwv:outputs:motion",
+          },
+          waypoints: {
+            connection: "R9yFlDxFXK5KOgug:outputs:result",
+          },
+          return: {
+            value: false,
+          },
+        },
+        outs: {
+          out: {
+            connection: "TSAc4L5xKGyGEoqa:ins:in",
+          },
+        },
+      },
+      {
+        type: "format-text",
+        custom: {
+          inputs: {
+            dBddtkPBoKYRGmY5: {
+              id: "dBddtkPBoKYRGmY5",
+              input: "invistime",
+              label: "invistime",
+              slug: "variable",
+              type: "text",
+            },
+            "0zIoT7w7eoIGSL2E": {
+              id: "0zIoT7w7eoIGSL2E",
+              input: "fadeinduration",
+              label: "fadeinduration",
+              slug: "variable",
+              type: "text",
+            },
+          },
+        },
+        position: {
+          x: 3106.2647075147083,
+          y: 642.9028860028865,
+        },
+        id: "R9yFlDxFXK5KOgug",
+        inputs: {
+          "0zIoT7w7eoIGSL2E": {
+            value: "200",
+          },
+          dBddtkPBoKYRGmY5: {
+            value: "1500",
+          },
+          plain: {
+            value:
+              '[{   "v": 0,   "hold": @invistime }, {   "v": 1,   "duration": @fadeinduration }]',
+          },
+        },
+        outs: {
+          out: {
+            connection: "qIgB63ARIjEwoQDE:ins:in",
+          },
+        },
+      },
+    ],
+    variables: {
+      "GKlnegJ4I1qljK5Z:outputs:item": {
+        isArray: false,
+        label: "Item",
+        type: "item",
+      },
+      "J8ZrRQH8lau8kCDm:outputs:location": {
+        isArray: false,
+        label: "Crosshair",
+        type: "point",
+      },
+      "TykluVfJBVeVnSqy:outputs:iobf39s0PofJOmyv": {
+        isArray: false,
+        label: "Rank",
+        type: "number",
+      },
+      "TykluVfJBVeVnSqy:outputs:Lolq8bhGuz1JOepr": {
+        isArray: false,
+        label: "Range",
+        type: "number",
+      },
+      "GKlnegJ4I1qljK5Z:outputs:sources": {
+        isArray: true,
+        label: "Sources",
+        type: "target",
+      },
+      "J8ZrRQH8lau8kCDm:outputs:positionName": {
+        isArray: false,
+        label: "Position Name",
+        type: "text",
+      },
+    },
+  },
 };

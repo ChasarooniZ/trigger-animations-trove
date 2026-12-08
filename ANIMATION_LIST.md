@@ -274,6 +274,7 @@
 
 ### Basic Actions
 
+- Demoralize 🔊🆓✅ (✍🏼 @Chasarooni)
 - Grapple 🔊🆓✅ (✍🏼 @Chasarooni)
 - Identify Magic 🔊🆓✅ (✍🏼 @Chasarooni)
 - Raise a Shield 🔇🆓✅ (✍🏼 @Chasarooni)
@@ -392,6 +393,8 @@
 #### General Feats
 
 #### Skill Feats
+
+- Intimidating Glare 🔊🆓✅ (✍🏼 @Chasarooni)
 
 #### Archetype Feats
 

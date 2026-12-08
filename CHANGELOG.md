@@ -2,13 +2,16 @@
 
 - **Animations**
   - **New**
-    - (Chasarooni) Polar Ray, Translocate, Dimension Door, Massacre
+    - (Chasarooni) Polar Ray, Translocate, Dimension Door, Massacre, Demoralize, Intimidating Glare
   - **Updated**
     - (Chasarooni) Befuddle _Fixed sound file_
     - (Chasarooni) Rage _Actually included changes from `1.0.0` release_
+    - (Chasarooni, 🐛 Michael-B-23) Bless _Uses system agnostic flags to check some data_
 - **New**
   - Added a warning for when the user is missing a `JB2a`
   - Added a new `Animation Template` for `Teleport`
+- **Updated**
+  - Updated Triggers flag location ~~`flags.pf2e`~~ -> `flags.system` to better support the sf2e system (🐛 @Michael-B-23)
 
 ## 1.0.1
 
