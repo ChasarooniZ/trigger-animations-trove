@@ -108,19 +108,22 @@
     {
       "type": "cross-appearance",
       "position": {
-        "x": 1250.9468864468863,
-        "y": -58.03571428571462
+        "x": 1130.9468864468863,
+        "y": -115.17857142857173
       },
       "id": "bdjOQQpX4yR3Gkdp",
       "inputs": {
-        "crosshair": {
-          "connection": "J8ZrRQH8lau8kCDm:outputs:crosshair"
-        },
         "label": {
           "value": "Teleport Location"
         },
         "texture": {
           "connection": "cGflmjKnHRUL3qZK:outputs:n5rZQVrWYISTGnrn"
+        },
+        "crosshair": {
+          "connection": "Rpq4EJGEppjsFZ8M:outputs:crosshair"
+        },
+        "textureScale": {
+          "connection": "cGflmjKnHRUL3qZK:outputs:JUSCYW7XQSYFnMfU"
         }
       },
       "outs": {
@@ -148,11 +151,19 @@
             "slug": "path",
             "isArray": false,
             "type": "number"
+          },
+          "JUSCYW7XQSYFnMfU": {
+            "id": "JUSCYW7XQSYFnMfU",
+            "input": "prototypeToken.texture.scaleX",
+            "label": "Scale",
+            "slug": "path",
+            "isArray": false,
+            "type": "number"
           }
         }
       },
       "position": {
-        "x": 234.83333333333394,
+        "x": 239.11904761904827,
         "y": 2.2737367544323206e-13
       },
       "id": "cGflmjKnHRUL3qZK",
@@ -208,8 +219,8 @@
     {
       "type": "compare-numbers",
       "position": {
-        "x": 1498.8808691308705,
-        "y": -47.176406926406685
+        "x": 1378.8808691308702,
+        "y": -104.3192640692638
       },
       "id": "TEzPqQOEjtExUcaZ",
       "inputs": {
@@ -237,8 +248,8 @@
       },
       "type": "__variable_getter__",
       "position": {
-        "x": 1374.503246753248,
-        "y": -102.7445887445885
+        "x": 1254.5032467532478,
+        "y": -159.8874458874456
       },
       "id": "IMFZkufsbL8pG47a"
     },
@@ -250,8 +261,8 @@
       },
       "type": "__variable_getter__",
       "position": {
-        "x": 1610.8668831168843,
-        "y": 184.3463203463208
+        "x": 1490.866883116884,
+        "y": 127.20346320346368
       },
       "id": "z1HJvqEgXSuugVnV"
     },
@@ -275,8 +286,8 @@
         }
       },
       "position": {
-        "x": 1735.366883116885,
-        "y": -59.653679653679035
+        "x": 1615.366883116885,
+        "y": -116.79653679653615
       },
       "id": "VgGjz6XcN4c2A0Aw"
     },
@@ -288,8 +299,8 @@
       },
       "type": "__variable_getter__",
       "position": {
-        "x": 1600.6168831168843,
-        "y": -105.65367965367926
+        "x": 1480.616883116884,
+        "y": -162.79653679653637
       },
       "id": "dUxgJv3aFaFCHL5L"
     },
@@ -711,24 +722,6 @@
       "id": "LiQxqDygSe1JH0q3"
     },
     {
-      "type": "crosshair",
-      "position": {
-        "x": 876.7539682539683,
-        "y": -37.175396825396206
-      },
-      "id": "4jgqWASjtPAXnSvg",
-      "inputs": {
-        "name": {
-          "value": "location"
-        }
-      },
-      "outs": {
-        "configure": {
-          "connection": "bdjOQQpX4yR3Gkdp:ins:in"
-        }
-      }
-    },
-    {
       "type": "execute-script",
       "custom": {
         "inputs": {
@@ -765,11 +758,38 @@
       "inputs": {
         "script": {
           "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nreturn [\n  {type: \"number\", value: inputs[0] * canvas.grid.distance / 2},\n  {type: \"number\", value: inputs[0] % 2 === 0 ? CONST.GRID_SNAPPING_MODES.VERTEX : CONST.GRID_SNAPPING_MODES.CENTER}\n];"
+        },
+        "aQwZj6y5u9A7KcxY": {
+          "connection": "cGflmjKnHRUL3qZK:outputs:EJj9NwCpgiYOgyrv"
         }
       },
       "outs": {
         "out": {
-          "connection": "4jgqWASjtPAXnSvg:ins:in"
+          "connection": "Rpq4EJGEppjsFZ8M:ins:in"
+        }
+      }
+    },
+    {
+      "type": "cross-shape",
+      "inputs": {
+        "crosshair": {
+          "connection": "J8ZrRQH8lau8kCDm:outputs:crosshair"
+        },
+        "distance": {
+          "connection": "HsP6GL2Wbv7l4sqG:outputs:VFLdL7EFQNdHDqYW"
+        },
+        "snapPosition": {
+          "connection": "HsP6GL2Wbv7l4sqG:outputs:tHbI0ggY1VDLtn1N"
+        }
+      },
+      "position": {
+        "x": 827.8571428571425,
+        "y": -104.60714285714272
+      },
+      "id": "Rpq4EJGEppjsFZ8M",
+      "outs": {
+        "out": {
+          "connection": "bdjOQQpX4yR3Gkdp:ins:in"
         }
       }
     }

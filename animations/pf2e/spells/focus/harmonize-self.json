@@ -1,0 +1,55 @@
+{
+  "name": "Harmonize Self",
+  "folder": "Spells",
+  "priority": 0,
+  "description": "<p>Created by @Chasarooni</p>",
+  "nodes": [
+    {
+      "id": "pSRBwUGigBV2SjLQ",
+      "position": {
+        "x": 392,
+        "y": 207
+      },
+      "type": "animation-event",
+      "inputs": {
+        "name": {
+          "value": "spell:harmonize-self"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "2VDvaTA5sFP6pp3l:ins:in"
+        }
+      }
+    },
+    {
+      "type": "execute-animation",
+      "position": {
+        "x": 677.9230769230769,
+        "y": 183.4
+      },
+      "id": "2VDvaTA5sFP6pp3l",
+      "inputs": {
+        "actor": {
+          "connection": "pSRBwUGigBV2SjLQ:outputs:actor"
+        },
+        "sources": {
+          "connection": "pSRBwUGigBV2SjLQ:outputs:sources"
+        },
+        "targets": {
+          "connection": "pSRBwUGigBV2SjLQ:outputs:targets"
+        },
+        "item": {
+          "connection": "pSRBwUGigBV2SjLQ:outputs:item"
+        },
+        "options": {
+          "connection": "pSRBwUGigBV2SjLQ:outputs:options"
+        },
+        "name": {
+          "value": "spell:wholeness-of-body"
+        }
+      }
+    }
+  ],
+  "id": "p4v9kIY7oLmX1Fvy"
+}

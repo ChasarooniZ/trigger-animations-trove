@@ -1,0 +1,195 @@
+{
+  "id": "Q358f5d6YUihiI7Z",
+  "name": "Wholeness of Body",
+  "folder": "Spells",
+  "priority": 0,
+  "description": "<p>Created by @Chasarooni</p>",
+  "nodes": [
+    {
+      "id": "8Fk2oh50ixR4v6q1",
+      "position": {
+        "x": 0,
+        "y": 206.28571428571365
+      },
+      "type": "animation-event",
+      "inputs": {
+        "name": {
+          "value": "spell:wholeness-of-body"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "Qu3Gv6rYs1WD2w2T:ins:in"
+        }
+      }
+    },
+    {
+      "type": "snd-flow",
+      "inputs": {
+        "preset": {
+          "value": "troveSound"
+        },
+        "sound": {
+          "connection": "3heepptiY2OtwMYI:outputs:sound"
+        }
+      },
+      "position": {
+        "x": 1322.5119047619046,
+        "y": 212.99999999999977
+      },
+      "id": "VDcuR8rFwdBExhfc",
+      "outs": {
+        "out": {
+          "connection": "EsfEpoIoNhxCuLqN:ins:in"
+        }
+      }
+    },
+    {
+      "type": "play",
+      "position": {
+        "x": 1607.5,
+        "y": 219.16666666666652
+      },
+      "id": "EsfEpoIoNhxCuLqN",
+      "inputs": {
+        "local": {
+          "value": true
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "8Fk2oh50ixR4v6q1:outputs:sources"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 791.6904761904761,
+        "y": 111.4285714285711
+      },
+      "id": "vOdQs7QC5LT3ULKq"
+    },
+    {
+      "type": "ez-effect",
+      "position": {
+        "x": 439,
+        "y": 212
+      },
+      "id": "Qu3Gv6rYs1WD2w2T",
+      "inputs": {
+        "target": {
+          "connection": "8Fk2oh50ixR4v6q1:outputs:sources"
+        },
+        "scale": {
+          "value": 2
+        },
+        "item": {
+          "connection": "xRHnFhhSrfgsOARU:outputs:entry"
+        },
+        "persist": {
+          "value": false
+        },
+        "file": {
+          "value": "jb2a.healing_generic.03.burst.bluegreen"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "smcMKJ6wala8Hsjh:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-sound",
+      "position": {
+        "x": 1045.666666666667,
+        "y": 214.16666666666669
+      },
+      "id": "3heepptiY2OtwMYI",
+      "inputs": {
+        "file": {
+          "value": "ggg-sfx.magic.divine.cast.shimmer.01.02"
+        },
+        "location": {
+          "connection": "vOdQs7QC5LT3ULKq:outputs:entry"
+        },
+        "item": {
+          "connection": "y30iILbUwW4ZQxbe:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "VDcuR8rFwdBExhfc:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "8Fk2oh50ixR4v6q1:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 318.16666666666697,
+        "y": 394.1666666666667
+      },
+      "id": "xRHnFhhSrfgsOARU"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "8Fk2oh50ixR4v6q1:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 799.666666666667,
+        "y": 150.16666666666674
+      },
+      "id": "y30iILbUwW4ZQxbe"
+    },
+    {
+      "type": "style",
+      "inputs": {
+        "effect": {
+          "connection": "Qu3Gv6rYs1WD2w2T:outputs:effect"
+        },
+        "filterType": {
+          "value": "ColorMatrix"
+        },
+        "filterData": {
+          "value": "{\n  \"hue\": 115\n}"
+        }
+      },
+      "position": {
+        "x": 760,
+        "y": 213.25
+      },
+      "id": "smcMKJ6wala8Hsjh",
+      "outs": {
+        "out": {
+          "connection": "3heepptiY2OtwMYI:ins:in"
+        }
+      }
+    }
+  ],
+  "variables": {
+    "8Fk2oh50ixR4v6q1:outputs:sources": {
+      "isArray": true,
+      "label": "Sources",
+      "type": "target"
+    },
+    "8Fk2oh50ixR4v6q1:outputs:targets": {
+      "isArray": true,
+      "label": "Targets",
+      "type": "target"
+    },
+    "8Fk2oh50ixR4v6q1:outputs:item": {
+      "isArray": false,
+      "label": "Item",
+      "type": "item"
+    }
+  }
+}

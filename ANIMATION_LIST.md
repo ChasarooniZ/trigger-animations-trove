@@ -183,6 +183,7 @@
 - Force Bolt 🔊🆓 (✍🏼 @Chasarooni)
 - Force Fang 🔊🆓 (✍🏼 @Chasarooni)
 - Garden of Healing 🔊🆓✅ (✍🏼 @ChazPls, 🛠️ @Chasarooni)
+- Harmonize Self 🔊🆓✅ (✍🏼 @Chasarooni)
 - Hurtling Stone 🔊🆓 (✍🏼 @Chasarooni)
 - Ignition _TODO, Handle Psychic Yes + Melee somehow_ 🔊🆓 (✍🏼 @Chasarooni)
 - Inner Upheaval 🔊🆓 (✍🏼 @Chasarooni)
@@ -191,6 +192,7 @@
 - Necrotic Bomb 🔊🆓✅ (✍🏼 @Chasarooni)
 - Qi Rush 🔊🆓 (✍🏼 @Chasarooni)
 - Tempest Surge 🔊🆓✅ (✍🏼 @maplealmond)
+- Wholeness of Body 🔊🆓✅ (✍🏼 @Chasarooni)
 
 #### 1st Rank Spells
 
@@ -221,6 +223,7 @@
 - Mist 🔊🆓✅ (✍🏼 @Suldrun45)
 - Noise Blast 🔊🆓✅ (✍🏼 @Suldrun45)
 - Revealing Light 🔊🆓✅ (✍🏼 @Suldrun45)
+- See Invisibility 🔊🆓✅ (✍🏼 @Chasarooni)
 
 #### 3rd Rank Spells
 
@@ -350,6 +353,7 @@
 
 ##### Fighter
 
+- Disruptive Stance 🔊🆓✅ (✍🏼 @Chasarooni)
 - Vicious Swing 🔊🆓 (✍🏼 @Chasarooni)
 
 ##### Kineticist
@@ -414,14 +418,18 @@
 #### Creature Strikes
 
 - Acid Missile 🔊🆓 (✍🏼 @Chasarooni)
+- Body 🔊🆓✅ (✍🏼 @Chasarooni)
 - Electrical Blast 🔇🆓 (✍🏼 @Chasarooni)
+- Icicle 🔊🆓✅ (✍🏼 @Chasarooni)
 - Psudopod 🔊🆓✅ (✍🏼 @Chasarooni)
 - Shadow Blast 🔊🆓✅ (✍🏼 @Chasarooni)
 - Shadow Hand 🔊🆓✅ (✍🏼 @Chasarooni)
 - Shadow Lash 🔊🆓✅ (✍🏼 @Chasarooni)
 - Solid Refrain 🔊🆓✅ (✍🏼 @Chasarooni)
 - Splinter 🔊🆓✅ (✍🏼 @Chasarooni)
+- Stinger 🔊🆓✅ (✍🏼 @Chasarooni)
 - Subsonic Burst 🔊🆓✅ (✍🏼 @Chasarooni)
+- Temple Bell 🔊🆓✅ (✍🏼 @Chasarooni)
 - Thunderbolt 🔊🆓 (✍🏼 @Chasarooni)
 - Thrall Strike 🔊🆓✅ (✍🏼 @Chasarooni)
 - Web Attack 🔊🆓✅ (✍🏼 @Chasarooni)
@@ -515,6 +523,7 @@
 - Consume Flesh 🔊🆓✅ (✍🏼 @Chasarooni)
 - Dance of Burning War 🔊🆓 (✍🏼 @Chasarooni)
 - Drench 🔊🆓✅ (✍🏼 @Chasarooni)
+- Fire Breath 🔊🆓✅ (✍🏼 @Chasarooni)
 - Kaiju Ray 🔊🆓 (✍🏼 @Chasarooni)
 - Launch Metal 🔊🆓✅ (✍🏼 @Chasarooni)
 - Mesmerizing Melody 🔊🆓✅ (✍🏼 @Chasarooni)

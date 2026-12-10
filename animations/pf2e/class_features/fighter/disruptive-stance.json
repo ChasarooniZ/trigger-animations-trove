@@ -1,0 +1,231 @@
+{
+  "id": "vFCIeZe6RurTVqOn",
+  "name": "Disruptive Stance",
+  "folder": "Feats",
+  "priority": 0,
+  "description": "<p>Created by @Chasarooni</p>",
+  "nodes": [
+    {
+      "id": "MtZqEAg81VrAmM3R",
+      "position": {
+        "x": 0,
+        "y": 206.28571428571365
+      },
+      "type": "animation-event",
+      "inputs": {
+        "name": {
+          "value": "effect:stance-disruptive-stance"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "JSkltdESJ0QIQhd3:ins:in"
+        }
+      }
+    },
+    {
+      "type": "snd-flow",
+      "inputs": {
+        "preset": {
+          "value": "troveSound"
+        },
+        "sound": {
+          "connection": "H83pphJY15ItN1gr:outputs:sound"
+        }
+      },
+      "position": {
+        "x": 1665.0119047619046,
+        "y": 222.99999999999977
+      },
+      "id": "8QhrVsb41zNn8Ytv",
+      "outs": {
+        "out": {
+          "connection": "90YBxDWQ4mKd74ta:ins:in"
+        }
+      }
+    },
+    {
+      "type": "play",
+      "position": {
+        "x": 1950,
+        "y": 229.16666666666652
+      },
+      "id": "90YBxDWQ4mKd74ta",
+      "inputs": {
+        "local": {
+          "value": true
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "MtZqEAg81VrAmM3R:outputs:sources"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1134.1904761904761,
+        "y": 121.4285714285711
+      },
+      "id": "JfurQqLbTcgQ0hEw"
+    },
+    {
+      "type": "file",
+      "inputs": {
+        "effect": {
+          "connection": "JSkltdESJ0QIQhd3:outputs:effect"
+        },
+        "file": {
+          "value": "jb2a.on_token_buff.002.001.orangeyellow"
+        }
+      },
+      "position": {
+        "x": 1038.0769230769224,
+        "y": 206.035714285714
+      },
+      "id": "sJ7S0XwJyIdLI5sK",
+      "outs": {
+        "out": {
+          "connection": "H83pphJY15ItN1gr:ins:in"
+        }
+      }
+    },
+    {
+      "type": "module-enabled",
+      "position": {
+        "x": 750.730158730159,
+        "y": 223.19047619047666
+      },
+      "id": "L4scUJcZ9c8UNnSQ",
+      "inputs": {
+        "module": {
+          "value": "jb2a_patreon"
+        }
+      },
+      "outs": {
+        "false": {
+          "connection": "Maepq4YLX8sInn9n:ins:in"
+        },
+        "true": {
+          "connection": "sJ7S0XwJyIdLI5sK:ins:in"
+        }
+      }
+    },
+    {
+      "type": "file",
+      "inputs": {
+        "file": {
+          "value": "jb2a.on_token_buff.001.001.orangeyellow"
+        },
+        "effect": {
+          "connection": "JSkltdESJ0QIQhd3:outputs:effect"
+        }
+      },
+      "position": {
+        "x": 1039.9816849816848,
+        "y": 400.3214285714282
+      },
+      "id": "Maepq4YLX8sInn9n",
+      "outs": {
+        "out": {
+          "connection": "H83pphJY15ItN1gr:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-effect",
+      "position": {
+        "x": 439,
+        "y": 212
+      },
+      "id": "JSkltdESJ0QIQhd3",
+      "inputs": {
+        "target": {
+          "connection": "MtZqEAg81VrAmM3R:outputs:sources"
+        },
+        "scale": {
+          "value": 2
+        },
+        "item": {
+          "connection": "v0WGba5uBtenD2dK:outputs:entry"
+        },
+        "persist": {
+          "value": false
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "L4scUJcZ9c8UNnSQ:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-sound",
+      "position": {
+        "x": 1388.166666666667,
+        "y": 224.16666666666669
+      },
+      "id": "H83pphJY15ItN1gr",
+      "inputs": {
+        "file": {
+          "value": "ggg-sfx.magic.tech.buff.general.01"
+        },
+        "location": {
+          "connection": "JfurQqLbTcgQ0hEw:outputs:entry"
+        },
+        "item": {
+          "connection": "cEwAGxjw8Oi4buCT:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "8QhrVsb41zNn8Ytv:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "MtZqEAg81VrAmM3R:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 318.16666666666697,
+        "y": 394.1666666666667
+      },
+      "id": "v0WGba5uBtenD2dK"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "MtZqEAg81VrAmM3R:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1142.166666666667,
+        "y": 160.16666666666674
+      },
+      "id": "cEwAGxjw8Oi4buCT"
+    }
+  ],
+  "variables": {
+    "MtZqEAg81VrAmM3R:outputs:sources": {
+      "isArray": true,
+      "label": "Sources",
+      "type": "target"
+    },
+    "MtZqEAg81VrAmM3R:outputs:targets": {
+      "isArray": true,
+      "label": "Targets",
+      "type": "target"
+    },
+    "MtZqEAg81VrAmM3R:outputs:item": {
+      "isArray": false,
+      "label": "Item",
+      "type": "item"
+    }
+  }
+}

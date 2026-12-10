@@ -1464,7 +1464,7 @@ export const TEMPLATES = {
         type: "animation-event",
         inputs: {
           name: {
-            value: "spell:test",
+            value: "placeholder-trigger-names",
           },
         },
         outs: {

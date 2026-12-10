@@ -1,0 +1,307 @@
+{
+  "id": "ZuqswdkUKfuE2101",
+  "name": "See Invisibility",
+  "folder": "Spells",
+  "priority": 0,
+  "description": "<p>Created by @Chasarooni</p>",
+  "nodes": [
+    {
+      "id": "0YJIBCWWLtNuMpR5",
+      "position": {
+        "x": -533,
+        "y": 236.28571428571365
+      },
+      "type": "animation-event",
+      "inputs": {
+        "name": {
+          "value": "spell:see-invisibility"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "fur7es5agfuBmL5v:ins:in"
+        }
+      }
+    },
+    {
+      "type": "snd-flow",
+      "inputs": {
+        "preset": {
+          "value": "troveSound"
+        },
+        "sound": {
+          "connection": "a55MxeWYmzEaDzlF:outputs:sound"
+        }
+      },
+      "position": {
+        "x": 1851.6785714285709,
+        "y": 209.6666666666664
+      },
+      "id": "jukhxtWaJtzV0CT4",
+      "outs": {
+        "out": {
+          "connection": "FqGloZ2U8YQkySh5:ins:in"
+        }
+      }
+    },
+    {
+      "type": "play",
+      "position": {
+        "x": 2136.666666666666,
+        "y": 215.83333333333314
+      },
+      "id": "FqGloZ2U8YQkySh5",
+      "inputs": {
+        "local": {
+          "value": true
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "0YJIBCWWLtNuMpR5:outputs:sources"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1134.1904761904761,
+        "y": 121.4285714285711
+      },
+      "id": "tgasn7ddHukZVBCU"
+    },
+    {
+      "type": "file",
+      "inputs": {
+        "file": {
+          "value": "jb2a.eyes.01.purple.single"
+        },
+        "effect": {
+          "connection": "BoOGwt0rDi6tBKRG:outputs:effect"
+        }
+      },
+      "position": {
+        "x": 1038.0769230769224,
+        "y": 206.035714285714
+      },
+      "id": "vuuzOCe2PIX4wAC6",
+      "outs": {
+        "out": {
+          "connection": "a55MxeWYmzEaDzlF:ins:in"
+        }
+      }
+    },
+    {
+      "type": "module-enabled",
+      "position": {
+        "x": 750.730158730159,
+        "y": 223.19047619047666
+      },
+      "id": "orhNu2J7PKHXTBIh",
+      "inputs": {
+        "module": {
+          "value": "jb2a_patreon"
+        }
+      },
+      "outs": {
+        "false": {
+          "connection": "MVNOhnrzKbHguIWW:ins:in"
+        },
+        "true": {
+          "connection": "vuuzOCe2PIX4wAC6:ins:in"
+        }
+      }
+    },
+    {
+      "type": "file",
+      "inputs": {
+        "file": {
+          "value": "jb2a.eyes.01.dark_green.single"
+        },
+        "effect": {
+          "connection": "BoOGwt0rDi6tBKRG:outputs:effect"
+        }
+      },
+      "position": {
+        "x": 1031.9816849816848,
+        "y": 397.3214285714282
+      },
+      "id": "MVNOhnrzKbHguIWW",
+      "outs": {
+        "out": {
+          "connection": "vwEnYY4xaoBx4QYz:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-effect",
+      "position": {
+        "x": 439,
+        "y": 212
+      },
+      "id": "BoOGwt0rDi6tBKRG",
+      "inputs": {
+        "target": {
+          "connection": "0YJIBCWWLtNuMpR5:outputs:sources"
+        },
+        "item": {
+          "connection": "zfcqnErpQeEOR47k:outputs:entry"
+        },
+        "persist": {
+          "value": false
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "orhNu2J7PKHXTBIh:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-sound",
+      "position": {
+        "x": 1574.8333333333333,
+        "y": 210.83333333333326
+      },
+      "id": "a55MxeWYmzEaDzlF",
+      "inputs": {
+        "file": {
+          "value": "ggg-sfx.magic.arcane.cast.astral.02.04"
+        },
+        "location": {
+          "connection": "tgasn7ddHukZVBCU:outputs:entry"
+        },
+        "item": {
+          "connection": "Rt0yf3Kz8qe6DcBl:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "jukhxtWaJtzV0CT4:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "0YJIBCWWLtNuMpR5:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 318.16666666666697,
+        "y": 394.1666666666667
+      },
+      "id": "zfcqnErpQeEOR47k"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "0YJIBCWWLtNuMpR5:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1142.166666666667,
+        "y": 160.16666666666674
+      },
+      "id": "Rt0yf3Kz8qe6DcBl"
+    },
+    {
+      "type": "get-quality",
+      "position": {
+        "x": -296.0769230769231,
+        "y": 236.5
+      },
+      "id": "fur7es5agfuBmL5v",
+      "outs": {
+        "low": {
+          "connection": "s1LkSYABF61JeSDn:ins:in"
+        },
+        "medium": {
+          "connection": "s1LkSYABF61JeSDn:ins:in"
+        },
+        "high": {
+          "connection": "s1LkSYABF61JeSDn:ins:in"
+        },
+        "minimal": {
+          "connection": "BoOGwt0rDi6tBKRG:ins:in"
+        }
+      }
+    },
+    {
+      "type": "execute-animation",
+      "position": {
+        "x": -40.076923076923094,
+        "y": 318.4
+      },
+      "id": "s1LkSYABF61JeSDn",
+      "inputs": {
+        "name": {
+          "value": "spell:cast"
+        },
+        "actor": {
+          "connection": "0YJIBCWWLtNuMpR5:outputs:actor"
+        },
+        "sources": {
+          "connection": "0YJIBCWWLtNuMpR5:outputs:sources"
+        },
+        "item": {
+          "connection": "0YJIBCWWLtNuMpR5:outputs:item"
+        },
+        "options": {
+          "connection": "0YJIBCWWLtNuMpR5:outputs:options"
+        },
+        "await": {
+          "value": true
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "BoOGwt0rDi6tBKRG:ins:in"
+        }
+      }
+    },
+    {
+      "type": "style",
+      "inputs": {
+        "effect": {
+          "connection": "MVNOhnrzKbHguIWW:outputs:effect"
+        },
+        "filterData": {
+          "value": "{\n\"hue\": 130\n}"
+        },
+        "filterType": {
+          "value": "ColorMatrix"
+        }
+      },
+      "position": {
+        "x": 1265.6666666666665,
+        "y": 399.91666666666663
+      },
+      "id": "vwEnYY4xaoBx4QYz",
+      "outs": {
+        "out": {
+          "connection": "a55MxeWYmzEaDzlF:ins:in"
+        }
+      }
+    }
+  ],
+  "variables": {
+    "0YJIBCWWLtNuMpR5:outputs:sources": {
+      "isArray": true,
+      "label": "Sources",
+      "type": "target"
+    },
+    "0YJIBCWWLtNuMpR5:outputs:targets": {
+      "isArray": true,
+      "label": "Targets",
+      "type": "target"
+    },
+    "0YJIBCWWLtNuMpR5:outputs:item": {
+      "isArray": false,
+      "label": "Item",
+      "type": "item"
+    }
+  }
+}

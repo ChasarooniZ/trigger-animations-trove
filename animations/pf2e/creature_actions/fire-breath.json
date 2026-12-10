@@ -1,0 +1,293 @@
+{
+  "id": "ePuhQ7qG0smaZG2H",
+  "name": "Fire Breath",
+  "folder": "Creature Actions",
+  "priority": 0,
+  "description": "<p>Created by @Chasarooni</p>",
+  "nodes": [
+    {
+      "id": "2oMmrpWbTLsBUqwa",
+      "position": {
+        "x": 0,
+        "y": 200
+      },
+      "type": "animation-event",
+      "custom": {
+        "outputs": {
+          "89U47SsnMFWuxiY8": {
+            "id": "89U47SsnMFWuxiY8",
+            "input": "template",
+            "label": "Template",
+            "slug": "path",
+            "isArray": false,
+            "type": "region"
+          }
+        }
+      },
+      "inputs": {
+        "name": {
+          "value": "trove-template:fire-breath"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "OiOWhIV9ePlDyfSe:ins:in"
+        }
+      }
+    },
+    {
+      "type": "play",
+      "position": {
+        "x": 2187.3871401469837,
+        "y": 214.24995636940002
+      },
+      "id": "0Y5PU9QB8FDfZDjq",
+      "inputs": {
+        "preload": {
+          "value": true
+        },
+        "local": {
+          "value": true
+        }
+      }
+    },
+    {
+      "type": "snd-flow",
+      "inputs": {
+        "preset": {
+          "value": "troveSound"
+        },
+        "sound": {
+          "connection": "iX7rFfpImBAaCUXB:outputs:sound"
+        }
+      },
+      "position": {
+        "x": 1648.75,
+        "y": 207.83333333333348
+      },
+      "id": "8YuGqOSH9qroUs6S",
+      "outs": {
+        "out": {
+          "connection": "W0Hpj28Ql8heL5Sh:ins:in"
+        }
+      }
+    },
+    {
+      "type": "execute-script",
+      "position": {
+        "x": 1075.7142857142853,
+        "y": 208.2857142857141
+      },
+      "id": "zAllkAVOAtHxuk60",
+      "custom": {
+        "inputs": {
+          "jVKwmbWJT6JbxmKU": {
+            "id": "jVKwmbWJT6JbxmKU",
+            "label": "Template",
+            "slug": "input",
+            "isArray": false,
+            "type": "any"
+          }
+        },
+        "outputs": {
+          "ZXJU171n5HMCQGuJ": {
+            "id": "ZXJU171n5HMCQGuJ",
+            "label": "Point",
+            "slug": "output",
+            "isArray": false,
+            "type": "point"
+          }
+        }
+      },
+      "inputs": {
+        "script": {
+          "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst template = inputs[0]\nreturn [{type: \"point\", value: template?.shapes?.[0]?.center}];"
+        },
+        "jVKwmbWJT6JbxmKU": {
+          "connection": "8jSYvSvzIzZF0eQt:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "iX7rFfpImBAaCUXB:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "2oMmrpWbTLsBUqwa:outputs:89U47SsnMFWuxiY8"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 830,
+        "y": 114
+      },
+      "id": "8jSYvSvzIzZF0eQt"
+    },
+    {
+      "type": "ez-template",
+      "position": {
+        "x": 261,
+        "y": 209
+      },
+      "id": "OiOWhIV9ePlDyfSe",
+      "inputs": {
+        "item": {
+          "connection": "2oMmrpWbTLsBUqwa:outputs:item"
+        },
+        "template": {
+          "connection": "2oMmrpWbTLsBUqwa:outputs:89U47SsnMFWuxiY8"
+        },
+        "scale": {
+          "value": 1.1
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "H1OicDViXFkjoUwl:ins:in"
+        }
+      }
+    },
+    {
+      "type": "file",
+      "inputs": {
+        "file": {
+          "value": "jb2a.breath_weapons02.burst.cone.fire.orange.01"
+        },
+        "effect": {
+          "connection": "OiOWhIV9ePlDyfSe:outputs:effect"
+        }
+      },
+      "position": {
+        "x": 774,
+        "y": 207
+      },
+      "id": "gODt88pAdIF8Ebu2",
+      "outs": {
+        "out": {
+          "connection": "zAllkAVOAtHxuk60:ins:in"
+        }
+      }
+    },
+    {
+      "type": "module-enabled",
+      "position": {
+        "x": 486.6532356532366,
+        "y": 224.15476190476267
+      },
+      "id": "H1OicDViXFkjoUwl",
+      "inputs": {
+        "module": {
+          "value": "jb2a_patreon"
+        }
+      },
+      "outs": {
+        "false": {
+          "connection": "FgvVz2Kqz1ZxqG0x:ins:in"
+        },
+        "true": {
+          "connection": "gODt88pAdIF8Ebu2:ins:in"
+        }
+      }
+    },
+    {
+      "type": "file",
+      "inputs": {
+        "file": {
+          "value": "jb2a.breath_weapons02.burst.cone.fire.orange.01"
+        },
+        "effect": {
+          "connection": "OiOWhIV9ePlDyfSe:outputs:effect"
+        }
+      },
+      "position": {
+        "x": 775.9047619047624,
+        "y": 401.2857142857142
+      },
+      "id": "FgvVz2Kqz1ZxqG0x",
+      "outs": {
+        "out": {
+          "connection": "zAllkAVOAtHxuk60:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-sound",
+      "position": {
+        "x": 1366,
+        "y": 206
+      },
+      "id": "iX7rFfpImBAaCUXB",
+      "inputs": {
+        "file": {
+          "value": "ggg-sfx.magic.fire.torch.04.01"
+        },
+        "location": {
+          "connection": "zAllkAVOAtHxuk60:outputs:ZXJU171n5HMCQGuJ"
+        },
+        "item": {
+          "connection": "qRau4Cvo3H3WHvP9:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "8YuGqOSH9qroUs6S:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "2oMmrpWbTLsBUqwa:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1246,
+        "y": 364.75
+      },
+      "id": "qRau4Cvo3H3WHvP9"
+    },
+    {
+      "type": "snd-spatial",
+      "inputs": {
+        "sound": {
+          "connection": "8YuGqOSH9qroUs6S:outputs:sound"
+        },
+        "muffledEffectType": {
+          "value": "highpass"
+        },
+        "baseEffectType": {
+          "value": "reverb"
+        },
+        "baseEffectIntensity": {
+          "value": 6
+        }
+      },
+      "position": {
+        "x": 1905,
+        "y": 207.25
+      },
+      "id": "W0Hpj28Ql8heL5Sh",
+      "outs": {
+        "out": {
+          "connection": "0Y5PU9QB8FDfZDjq:ins:in"
+        }
+      }
+    }
+  ],
+  "variables": {
+    "2oMmrpWbTLsBUqwa:outputs:89U47SsnMFWuxiY8": {
+      "isArray": false,
+      "label": "Template",
+      "type": "region"
+    },
+    "2oMmrpWbTLsBUqwa:outputs:item": {
+      "isArray": false,
+      "label": "Item",
+      "type": "item"
+    }
+  }
+}

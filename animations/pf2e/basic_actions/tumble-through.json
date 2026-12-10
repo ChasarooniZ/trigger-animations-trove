@@ -2,26 +2,15 @@
   "name": "Tumble Through",
   "folder": "Basic Actions",
   "priority": 0,
-  "description": "<p><em>Created by @Chasarooni</em></p>",
+  "description": "<p>Created by @Chasarooni</p>",
   "nodes": [
     {
-      "id": "e6cyMQktgwIDFaPF",
+      "id": "BeqXUerjVQqg9Pm4",
       "position": {
-        "x": -25.047619047619037,
-        "y": 224.42857142857133
+        "x": -171.11111111111114,
+        "y": 189.1111111111111
       },
       "type": "animation-event",
-      "custom": {
-        "outputs": {
-          "drW3iTcIgg2iIu4i": {
-            "id": "drW3iTcIgg2iIu4i",
-            "label": "Outcome",
-            "slug": "path",
-            "isArray": false,
-            "type": "text"
-          }
-        }
-      },
       "inputs": {
         "name": {
           "value": "action:tumble-through"
@@ -29,206 +18,66 @@
       },
       "outs": {
         "out": {
-          "connection": "EILyROu1RYEbCByd:ins:in"
+          "connection": "S2mOGGfkNmJpmZGJ:ins:in"
+        }
+      },
+      "custom": {
+        "outputs": {
+          "jry2SVcX29fhx5ST": {
+            "id": "jry2SVcX29fhx5ST",
+            "label": "Outcome",
+            "slug": "path",
+            "isArray": false,
+            "type": "text"
+          }
         }
       }
     },
     {
-      "type": "effect",
+      "type": "motion",
       "position": {
-        "x": 544,
-        "y": 230
+        "x": 73.70085470085468,
+        "y": 188.16666666666657
       },
-      "id": "DuRLuX1eJ5fRciHM",
+      "id": "S2mOGGfkNmJpmZGJ",
+      "inputs": {
+        "target": {
+          "connection": "BeqXUerjVQqg9Pm4:outputs:sources"
+        },
+        "item": {
+          "connection": "BeqXUerjVQqg9Pm4:outputs:item"
+        }
+      },
       "outs": {
         "out": {
-          "connection": "DqcEy3GrGqKi2dnT:ins:in"
-        }
-      },
-      "inputs": {
-        "name": {
-          "value": "Tumble Through"
-        },
-        "origin": {
-          "connection": "EILyROu1RYEbCByd:outputs:dLWlqGUtSXtGMRxr"
+          "connection": "kd8I6vTqrGBYegI6:ins:in"
         }
       }
     },
     {
-      "type": "location",
-      "state": "targets",
+      "type": "ez-sound",
+      "position": {
+        "x": 1457.5064102564102,
+        "y": 204.08333333333314
+      },
+      "id": "5QtqgFuucQtmuv1m",
       "inputs": {
-        "effect": {
-          "connection": "DuRLuX1eJ5fRciHM:outputs:effect"
-        },
-        "attachTo": {
-          "value": true
-        },
-        "gridUnits": {
-          "value": true
-        },
-        "local": {
-          "value": true
-        },
-        "bindScale": {
-          "value": false
+        "item": {
+          "connection": "BeqXUerjVQqg9Pm4:outputs:item"
         },
         "location": {
-          "connection": "slBLzbMB2m9w5HwH:outputs:entry"
-        }
-      },
-      "position": {
-        "x": 868.0873944230539,
-        "y": 229.96479749082596
-      },
-      "id": "DqcEy3GrGqKi2dnT",
-      "outs": {
-        "out": {
-          "connection": "cN59Lb66EbfQ5VO0:ins:in"
-        }
-      }
-    },
-    {
-      "type": "aim",
-      "state": "rotateTowards",
-      "inputs": {
-        "effect": {
-          "connection": "DuRLuX1eJ5fRciHM:outputs:effect"
+          "connection": "BeqXUerjVQqg9Pm4:outputs:sources"
         },
-        "towards": {
-          "connection": "e0Cr0hoMN1CGszis:outputs:entry"
-        },
-        "rotationOffset": {
-          "value": 180
-        }
-      },
-      "position": {
-        "x": 1371.0094089327627,
-        "y": 229.17643027379518
-      },
-      "id": "1kwXjJWqK9Xx8BvT",
-      "outs": {
-        "out": {
-          "connection": "TDICygJ4gHGQT8zm:ins:in"
-        }
-      }
-    },
-    {
-      "type": "file",
-      "inputs": {
-        "effect": {
-          "connection": "DuRLuX1eJ5fRciHM:outputs:effect"
+        "moveTowards": {
+          "connection": "BeqXUerjVQqg9Pm4:outputs:targets"
         },
         "file": {
-          "value": "jb2a.extras.tmfx.outpulse.line.02.normal"
-        }
-      },
-      "position": {
-        "x": 1126.6244404886859,
-        "y": 224.9921699723987
-      },
-      "id": "cN59Lb66EbfQ5VO0",
-      "outs": {
-        "out": {
-          "connection": "1kwXjJWqK9Xx8BvT:ins:in"
-        }
-      }
-    },
-    {
-      "type": "play",
-      "position": {
-        "x": 1553.1648351648332,
-        "y": 846.1630036630029
-      },
-      "id": "NVKcINzki0HlMNOe",
-      "inputs": {
-        "local": {
-          "value": true
-        }
-      }
-    },
-    {
-      "inputs": {
-        "entry": {
-          "connection": "e6cyMQktgwIDFaPF:outputs:sources"
-        }
-      },
-      "type": "__variable_getter__",
-      "position": {
-        "x": 1242.5714285714282,
-        "y": 119.99999999999994
-      },
-      "id": "e0Cr0hoMN1CGszis"
-    },
-    {
-      "inputs": {
-        "entry": {
-          "connection": "e6cyMQktgwIDFaPF:outputs:targets"
-        }
-      },
-      "type": "__variable_getter__",
-      "position": {
-        "x": 685.5238095238087,
-        "y": 170.04761904761898
-      },
-      "id": "slBLzbMB2m9w5HwH"
-    },
-    {
-      "type": "scale",
-      "state": "object",
-      "inputs": {
-        "effect": {
-          "connection": "DuRLuX1eJ5fRciHM:outputs:effect"
-        },
-        "objectScale": {
-          "value": 3
-        }
-      },
-      "position": {
-        "x": 1658.1666666666656,
-        "y": 222.4476190476184
-      },
-      "id": "TDICygJ4gHGQT8zm",
-      "outs": {
-        "out": {
-          "connection": "KPdXVRuHM3bFXeSU:ins:in"
-        }
-      }
-    },
-    {
-      "custom": {
-        "title": "SFX"
-      },
-      "type": "__gate_exit__",
-      "position": {
-        "x": 524,
-        "y": 849
-      },
-      "id": "fmAxiXNnXfhKLn4t",
-      "outs": {
-        "out": {
-          "connection": "k60ZZxBkc0rt9Xgx:ins:in"
-        }
-      }
-    },
-    {
-      "type": "sound",
-      "position": {
-        "x": 753.9230769230769,
-        "y": 851.5
-      },
-      "id": "k60ZZxBkc0rt9Xgx",
-      "inputs": {
-        "file": {
-          "value": "ggg-sfx.magic.air.cast.fast.02"
-        },
-        "name": {
-          "value": "Tumble Through"
+          "value": "ggg-sfx.magic.air.movement.dash.04.01"
         }
       },
       "outs": {
         "out": {
-          "connection": "XCimRBXnO8G2hsQw:ins:in"
+          "connection": "WpjdlqeRFgQQYLcf:ins:in"
         }
       }
     },
@@ -236,198 +85,202 @@
       "type": "snd-flow",
       "inputs": {
         "sound": {
-          "connection": "k60ZZxBkc0rt9Xgx:outputs:sound"
+          "connection": "5QtqgFuucQtmuv1m:outputs:sound"
         },
         "preset": {
           "value": "troveSound"
         }
       },
       "position": {
-        "x": 1032,
-        "y": 849.25
+        "x": 1732.5833333333333,
+        "y": 206.5
       },
-      "id": "XCimRBXnO8G2hsQw",
+      "id": "WpjdlqeRFgQQYLcf",
       "outs": {
         "out": {
-          "connection": "GG4vhIUTdMSRbNoo:ins:in"
+          "connection": "N17j1pxCjR59ftnW:ins:in"
         }
       }
     },
     {
-      "type": "snd-location",
-      "state": "atLocation",
-      "inputs": {
-        "sound": {
-          "connection": "k60ZZxBkc0rt9Xgx:outputs:sound"
-        },
-        "moveTowards": {
-          "connection": "i8kpp7hUcKfSfwDn:outputs:entry"
-        },
-        "location": {
-          "connection": "B65o82MnPmM3Mtg6:outputs:entry"
-        },
-        "exitOnEmpty": {
-          "value": "global"
-        }
-      },
+      "type": "play",
       "position": {
-        "x": 1316.2857142857142,
-        "y": 842.5785714285712
+        "x": 2000.4230769230771,
+        "y": 207.83333333333326
       },
-      "id": "GG4vhIUTdMSRbNoo",
-      "outs": {
-        "out": {
-          "connection": "NVKcINzki0HlMNOe:ins:in"
+      "id": "N17j1pxCjR59ftnW",
+      "inputs": {
+        "local": {
+          "value": true
         }
       }
     },
     {
-      "inputs": {
-        "entry": {
-          "connection": "e6cyMQktgwIDFaPF:outputs:sources"
-        }
-      },
-      "type": "__variable_getter__",
+      "type": "sound",
       "position": {
-        "x": 1159.4285714285713,
-        "y": 759.285714285714
+        "x": 1436,
+        "y": 734
       },
-      "id": "B65o82MnPmM3Mtg6"
+      "id": "PtRxZibOLJJZ2U6y",
+      "inputs": {
+        "file": {
+          "value": "ggg-sfx.magic.air.cast.fast.02"
+        },
+        "name": {
+          "value": "ggg-sfx.actions.movement.slide.01.01"
+        }
+      }
     },
     {
+      "type": "motion-rotate",
+      "position": {
+        "x": 744.8888888888887,
+        "y": 490
+      },
+      "id": "PF7FMiM2eOhn0Xsv",
       "inputs": {
-        "entry": {
-          "connection": "e6cyMQktgwIDFaPF:outputs:targets"
+        "ease": {
+          "value": "easeInOutCubic"
+        },
+        "return": {
+          "value": false
+        },
+        "motion": {
+          "connection": "S2mOGGfkNmJpmZGJ:outputs:motion"
         }
       },
-      "type": "__variable_getter__",
-      "position": {
-        "x": 1129.4285714285716,
-        "y": 804.9999999999998
+      "outs": {
+        "out": {
+          "connection": "SZoyka2stLO9h1oQ:ins:in"
+        }
       },
-      "id": "i8kpp7hUcKfSfwDn"
+      "state": "rotateBy"
     },
     {
-      "type": "extract-actor",
+      "type": "motion-move",
+      "position": {
+        "x": 1007.7777777777776,
+        "y": 483
+      },
+      "id": "SZoyka2stLO9h1oQ",
+      "inputs": {
+        "ease": {
+          "value": "easeInOutCubic"
+        },
+        "motion": {
+          "connection": "PF7FMiM2eOhn0Xsv:outputs:motion"
+        },
+        "destination": {
+          "connection": "BeqXUerjVQqg9Pm4:outputs:targets"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "5QtqgFuucQtmuv1m:ins:in"
+        }
+      }
+    },
+    {
+      "type": "is-miss",
+      "position": {
+        "x": 78.05555555555526,
+        "y": 394.9960317460314
+      },
+      "id": "2Bh4edPpy8TV8ttG",
+      "inputs": {
+        "outcome": {
+          "connection": "BeqXUerjVQqg9Pm4:outputs:jry2SVcX29fhx5ST"
+        }
+      }
+    },
+    {
+      "type": "split-boolean",
       "inputs": {
         "input": {
-          "connection": "e6cyMQktgwIDFaPF:outputs:actor"
+          "connection": "2Bh4edPpy8TV8ttG:outputs:missed"
         }
       },
       "position": {
-        "x": 286.14285714285734,
-        "y": 235.57857142857165
+        "x": 382.0555555555552,
+        "y": 204.80158730158712
       },
-      "id": "EILyROu1RYEbCByd",
-      "custom": {
-        "outputs": {
-          "dLWlqGUtSXtGMRxr": {
-            "id": "dLWlqGUtSXtGMRxr",
-            "input": "uuid",
-            "label": "UUID",
-            "slug": "path",
-            "isArray": false,
-            "type": "text"
-          }
-        }
-      },
+      "id": "kd8I6vTqrGBYegI6",
       "outs": {
-        "out": {
-          "connection": "DuRLuX1eJ5fRciHM:ins:in"
+        "false": {
+          "connection": "PF7FMiM2eOhn0Xsv:ins:in"
+        },
+        "true": {
+          "connection": "wycQkvYzPRTI56y9:ins:in"
         }
       }
     },
     {
-      "type": "visibility",
+      "type": "motion-rotate",
+      "position": {
+        "x": 757.1111111111109,
+        "y": 52.2222222222222
+      },
+      "id": "wycQkvYzPRTI56y9",
       "inputs": {
-        "effect": {
-          "connection": "DuRLuX1eJ5fRciHM:outputs:effect"
+        "ease": {
+          "value": "easeInOutSine"
         },
-        "masks": {
-          "connection": "wsi8wVyXmVRUVZ1T:outputs:entry"
-        }
-      },
-      "position": {
-        "x": 1907.4285714285706,
-        "y": 227.82142857142833
-      },
-      "id": "KPdXVRuHM3bFXeSU",
-      "outs": {
-        "out": {
-          "connection": "67k32WHWHPxQsgXH:ins:in"
-        }
-      }
-    },
-    {
-      "inputs": {
-        "entry": {
-          "connection": "e6cyMQktgwIDFaPF:outputs:targets"
-        }
-      },
-      "type": "__variable_getter__",
-      "position": {
-        "x": 1746.2857142857138,
-        "y": 169.57142857142833
-      },
-      "id": "wsi8wVyXmVRUVZ1T"
-    },
-    {
-      "outs": {
-        "out": {
-          "connection": "fmAxiXNnXfhKLn4t:ins:in"
-        }
-      },
-      "type": "__gate_entry__",
-      "position": {
-        "x": 2469.3873626373615,
-        "y": 221.1785714285714
-      },
-      "id": "7KQJiDM2b7se77e1"
-    },
-    {
-      "type": "sprite",
-      "position": {
-        "x": 2213.339743589743,
-        "y": 220
-      },
-      "id": "67k32WHWHPxQsgXH",
-      "inputs": {
-        "effect": {
-          "connection": "DuRLuX1eJ5fRciHM:outputs:effect"
+        "easeOut": {
+          "value": "easeOutSine"
         },
-        "spriteAnchorX": {
-          "value": 1
+        "degrees": {
+          "value": 180
         },
-        "spriteAnchor": {
-          "value": {
-            "x": 1,
-            "y": 0.5
-          }
+        "motion": {
+          "connection": "S2mOGGfkNmJpmZGJ:outputs:motion"
+        },
+        "returnDuration": {
+          "value": 1000
+        },
+        "duration": {
+          "value": 400
+        },
+        "delay": {
+          "value": 100
         }
       },
       "outs": {
         "out": {
-          "connection": "7KQJiDM2b7se77e1:ins:in"
+          "connection": "cLsMEH3RfWfLrMfy:ins:in"
+        }
+      },
+      "state": "rotateBy"
+    },
+    {
+      "type": "motion-move",
+      "position": {
+        "x": 1019.9999999999998,
+        "y": 45.2222222222222
+      },
+      "id": "cLsMEH3RfWfLrMfy",
+      "inputs": {
+        "ease": {
+          "value": "easeInOutCubic"
+        },
+        "motion": {
+          "connection": "wycQkvYzPRTI56y9:outputs:motion"
+        },
+        "destination": {
+          "connection": "BeqXUerjVQqg9Pm4:outputs:targets"
+        },
+        "returnDuration": {
+          "value": 1000
+        },
+        "easeOut": {
+          "value": "easeOutSine"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "5QtqgFuucQtmuv1m:ins:in"
         }
       }
     }
   ],
-  "id": "BQslnCgLAMGKcECV",
-  "variables": {
-    "e6cyMQktgwIDFaPF:outputs:sources": {
-      "isArray": true,
-      "label": "Sources",
-      "type": "target"
-    },
-    "e6cyMQktgwIDFaPF:outputs:targets": {
-      "isArray": true,
-      "label": "Targets",
-      "type": "target"
-    },
-    "EILyROu1RYEbCByd:outputs:dLWlqGUtSXtGMRxr": {
-      "isArray": false,
-      "label": "UUID",
-      "type": "text"
-    }
-  }
+  "id": "RtcHjS6wrMiyRCfA"
 }
