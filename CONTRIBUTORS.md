@@ -1,6 +1,6 @@
 ## Animations Created
 
-- Chasarooni - 217 animations created
+- Chasarooni - 218 animations created
 - Suldrun45 - 46 animations created
 - RunicLibrarian - 22 animations created
 - Dio/PorradaNoGajo - 7 animations created

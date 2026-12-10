@@ -1,0 +1,55 @@
+{
+  "name": "See The Unseen",
+  "folder": "Spells",
+  "priority": 0,
+  "description": "<p>Created by @Chasarooni</p>",
+  "nodes": [
+    {
+      "id": "izm4MakYPEoaePgx",
+      "position": {
+        "x": 400,
+        "y": 200
+      },
+      "type": "animation-event",
+      "inputs": {
+        "name": {
+          "value": "spell:see-the-unseen"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "YL3D9Bi6NyJGzXMe:ins:in"
+        }
+      }
+    },
+    {
+      "type": "execute-animation",
+      "position": {
+        "x": 635.9230769230769,
+        "y": 200.4
+      },
+      "id": "YL3D9Bi6NyJGzXMe",
+      "inputs": {
+        "name": {
+          "value": "spell:see-invisibility"
+        },
+        "actor": {
+          "connection": "izm4MakYPEoaePgx:outputs:actor"
+        },
+        "sources": {
+          "connection": "izm4MakYPEoaePgx:outputs:sources"
+        },
+        "targets": {
+          "connection": "izm4MakYPEoaePgx:outputs:targets"
+        },
+        "item": {
+          "connection": "izm4MakYPEoaePgx:outputs:item"
+        },
+        "options": {
+          "connection": "izm4MakYPEoaePgx:outputs:options"
+        }
+      }
+    }
+  ],
+  "id": "gxgEQtbRtp4GonRo"
+}

@@ -224,6 +224,7 @@
 - Noise Blast 🔊🆓✅ (✍🏼 @Suldrun45)
 - Revealing Light 🔊🆓✅ (✍🏼 @Suldrun45)
 - See Invisibility 🔊🆓✅ (✍🏼 @Chasarooni)
+- See The Unseen 🔊🆓✅ (✍🏼 @Chasarooni)
 
 #### 3rd Rank Spells
 

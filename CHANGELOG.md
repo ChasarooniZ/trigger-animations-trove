@@ -1,8 +1,10 @@
 ## Unreleased
 
+## 1.1.0
+
 - **Animations**
   - **New**
-    - (Chasarooni) Polar Ray, Translocate, Dimension Door, Massacre, Demoralize, Intimidating Glare, Body, Icicle, Stinger, Temple Bell, See Invisibility, Harmonize Self, Wholeness of Body, Disruptive Stance, Fire Breath
+    - (Chasarooni) Polar Ray, Translocate, Dimension Door, Massacre, Demoralize, Intimidating Glare, Body, Icicle, Stinger, Temple Bell, See Invisibility, See the Unseen, Harmonize Self, Wholeness of Body, Disruptive Stance, Fire Breath, See the Unseen
   - **Updated**
     - (Chasarooni) Befuddle _Fixed sound file_
     - (Chasarooni) Rage _Actually included changes from `1.0.0` release_
