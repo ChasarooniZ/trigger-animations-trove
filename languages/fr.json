@@ -1,0 +1,54 @@
+{
+  "pf2e-trigger-animations-trove": {
+    "module-settings": {
+      "disable-trigger-enable-spam": {
+        "name": "Confirmer que vous avez activé tous les déclencheurs d'animation ?",
+        "hint": "Activez ce réglage pour désactiver cette fenêtre contextuelle",
+        "message": "<b>[Trigger Animation Trove (PF2e)]<b> Pour que ce module fonctionne comme prévu, vous devez activer tous les déclencheurs se trouvant dans le dossier Animations de trigger engine. <br><br> Pour y parvenir, allez dans <code>Paramètres de la partie</code> -> <code>Trigger Engine</code> -> <code> Déclencheurs enregistrés</code> -> <code>Animations</code> -> cliquez l'icône du dossier -> activez tous les déclencheurs présents dans ce dossier -> cliquez le bouton de sauvegarde en haut. <br><br> Ce message se répétera lors du démarrage du monde jusqu'à ce que vous confirmiez avoir complété cette configuration dans les paramètres se trouvant dans Paramètres de la partie"
+      },
+      "force-refresh-menu": {
+        "hint": "Demande à l'utilisateur d'activer toutes les animations si, quelles que soient les raisons, ce dernier a ignoré des messages ou veut forcer leur activation de nouveau"
+      },
+      "force-trigger-refresh-menu": {
+        "hint": "Demande à l'utilisateur d'activer tous les déclencheurs si, quelles que soient les raisons, ce dernier a ignoré des messages ou veut forcer leur activation de nouveau"
+      },
+      "token-image-form": {
+        "enable": {
+          "name": "Activer le changement automatique de l'image du jeton pour les formes",
+          "hint": "Lorsque cette option est activée, le module changera automatiquement les éléments de règle de l'image du jeton afin de changer cette dernière automatiquement lorsqu'un effet, tel que Forme animale, change l'apparence du jeton"
+        }
+      },
+      "do-pan-effects": {
+        "hint": "En cas de désactivation, toutes les animations comprises dans Trove ne joueront pas la portion  de leur animation comprenant l'effet de zoom"
+      }
+    },
+    "message": {
+      "update": {
+        "animations": {
+        },
+        "triggers": {
+        }
+      }
+    },
+    "notification": {
+      "no-jb2a": {
+        "body": {
+          "issue-explained": "Il semblerait que vous n'avez installé aucune version de JB2a. Cette collection d'animation est requise pour que les animations de Trigger Animation Trove puissent se lancer.",
+          "version-diff-note": "Note : toutes les animations incluses dans Trove auront une version gratuite de secours. Elles ne seront peut-être pas aussi justes ou jolies mais au moins elles existent."
+        }
+      }
+    },
+    "animation": {
+      "recall-knowledge": {
+        "think": {
+          "a": "Se souvenir.",
+          "b": "Se souvenir..",
+          "c": "Se souvenir..."
+        },
+        "finale": {
+          "eureka": "Eurêka !"
+        }
+      }
+    }
+  }
+}
