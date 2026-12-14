@@ -235,7 +235,7 @@
             "connection": "NVw98hipCZjZu9I0:outputs:6ssDORYrtuDo5mk4"
           },
           "script": {
-            "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst msg = inputs[0];\n\nconst isDamageRoll = msg?.isDamageRoll;\nconst item = msg?.item;\nconst token = msg?.token;\nconst rollOptions = msg?.flags?.system?.context?.options;\nconst outcome = msg?.flags?.system?.context?.outcome;\nconst isReroll = msg?.isReroll;\nconst dmgSlugs = msg?.flags?.system?.dice?.filter((d) => d?.enabled)?.map((d) => d?.slug);\nconst modSlugs = msg?.flags?.system?.modifiers?.filter((d) => d?.enabled)?.map((d) => d?.slug);\nconst slugs = [item?.slug, dmgSlugs, modSlugs, item?.uuid]?.flat();\nconst animationList = slugs?.map((slug) => `damage-roll:${slug}`);\n\nconst animationName = animationList?.join(\", \");\nconst toolbeltTargets = msg?.flags?.[\"pf2e-toolbelt\"]?.targetHelper?.targets.map(uuid => canvas.tokens.placeables.find(t => t?.document?.uuid === uuid))\nlet targets = toolbeltTargets?.length > 0 ? toolbeltTargets : (msg?.target ? [msg?.target] : [])\nif (targets?.length <= 0) {\n  targets = Array.from(msg?.author?.targets ?? 0);\n}\n\nreturn [\n  { type: \"item\", value: item },\n  { type: \"text\", isArray: true, value: rollOptions },\n  { type: \"outcome\", value: outcome },\n  { type: \"boolean\", value: isReroll },\n  { type: \"text\", value: animationName },\n  { type: \"target\", value: token },\n  { type: \"target\", isArray: true, value: targets },\n  { type: \"text\", isArray: true, value: slugs}\n];"
+            "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst msg = inputs[0];\n\nconst isDamageRoll = msg?.isDamageRoll;\nconst item = msg?.item;\nconst token = msg?.token;\nconst rollOptions = msg?.flags?.[game.system.id]?.context?.options;\nconst outcome = msg?.flags?.[game.system.id]?.context?.outcome;\nconst isReroll = msg?.isReroll;\nconst dmgSlugs = msg?.flags?.[game.system.id]?.dice?.filter((d) => d?.enabled)?.map((d) => d?.slug);\nconst modSlugs = msg?.flags?.[game.system.id]?.modifiers?.filter((d) => d?.enabled)?.map((d) => d?.slug);\nconst slugs = [item?.slug, dmgSlugs, modSlugs, item?.uuid]?.flat();\nconst animationList = slugs?.map((slug) => `damage-roll:${slug}`);\n\nconst animationName = animationList?.join(\", \");\nconst toolbeltTargets = msg?.flags?.[\"pf2e-toolbelt\"]?.targetHelper?.targets.map(uuid => canvas.tokens.placeables.find(t => t?.document?.uuid === uuid))\nlet targets = toolbeltTargets?.length > 0 ? toolbeltTargets : (msg?.target ? [msg?.target] : [])\nif (targets?.length <= 0) {\n  targets = Array.from(msg?.author?.targets ?? 0);\n}\n\nreturn [\n  { type: \"item\", value: item },\n  { type: \"text\", isArray: true, value: rollOptions },\n  { type: \"outcome\", value: outcome },\n  { type: \"boolean\", value: isReroll },\n  { type: \"text\", value: animationName },\n  { type: \"target\", value: token },\n  { type: \"target\", isArray: true, value: targets },\n  { type: \"text\", isArray: true, value: slugs}\n];"
           },
           "XBZEuuLO5U2NgWUj": {
             "connection": "GT4ukBFeZBihKFGW:outputs:targets"
@@ -275,7 +275,10 @@
     "nodes": [
       {
         "type": "execute-animation",
-        "position": { "x": 2099.1907624506157, "y": 136.2055837573547 },
+        "position": {
+          "x": 2099.1907624506157,
+          "y": 136.2055837573547
+        },
         "id": "PEXiYyM5Qoo77FZK",
         "inputs": {
           "actor": {
@@ -284,17 +287,26 @@
           "sources": {
             "connection": "mosxx1pPt8nuHzjX:outputs:Xk3O4efifslHIdqZ"
           },
-          "item": { "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL" },
+          "item": {
+            "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL"
+          },
           "options": {
             "connection": "mosxx1pPt8nuHzjX:outputs:Xk3O4efifslHIdqZ"
           },
-          "name": { "connection": "Oib6d57AsodU4FR0:outputs:result" },
-          "targets": { "connection": "yKtRbM4ypapSuuDT:outputs:targets" }
+          "name": {
+            "connection": "Oib6d57AsodU4FR0:outputs:result"
+          },
+          "targets": {
+            "connection": "yKtRbM4ypapSuuDT:outputs:targets"
+          }
         }
       },
       {
         "type": "extract-item",
-        "position": { "x": 482.6667067754819, "y": 60.00003046355749 },
+        "position": {
+          "x": 482.6667067754819,
+          "y": 60.00003046355749
+        },
         "id": "mosxx1pPt8nuHzjX",
         "custom": {
           "outputs": {
@@ -333,13 +345,22 @@
           }
         },
         "inputs": {
-          "input": { "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL" }
+          "input": {
+            "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL"
+          }
         },
-        "outs": { "out": { "connection": "3TzisWdJCV52USKq:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "3TzisWdJCV52USKq:ins:in"
+          }
+        }
       },
       {
         "type": "hook-called-event",
-        "position": { "x": 197.5555555555555, "y": 30.99999999999997 },
+        "position": {
+          "x": 197.5555555555555,
+          "y": 30.99999999999997
+        },
         "id": "ZxdKeHGJd1pmBBiS",
         "custom": {
           "outputs": {
@@ -373,30 +394,57 @@
             }
           }
         },
-        "inputs": { "name": { "value": "updateItem" } },
-        "outs": { "out": { "connection": "mosxx1pPt8nuHzjX:ins:in" } }
+        "inputs": {
+          "name": {
+            "value": "updateItem"
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "mosxx1pPt8nuHzjX:ins:in"
+          }
+        }
       },
       {
         "type": "list-contains",
-        "position": { "x": 764.5897435897431, "y": 49.955555555555435 },
+        "position": {
+          "x": 764.5897435897431,
+          "y": 49.955555555555435
+        },
         "id": "3TzisWdJCV52USKq",
         "inputs": {
           "entry": {
             "connection": "mosxx1pPt8nuHzjX:outputs:znIlg3Jak9mV1rDw"
           },
-          "list": { "connection": "7SBWh6kxs6p1ZXxQ:outputs:list" }
+          "list": {
+            "connection": "7SBWh6kxs6p1ZXxQ:outputs:list"
+          }
         },
-        "outs": { "true": { "connection": "FxR5QChVGKXuHlVk:ins:in" } }
+        "outs": {
+          "true": {
+            "connection": "FxR5QChVGKXuHlVk:ins:in"
+          }
+        }
       },
       {
         "type": "list-value",
-        "position": { "x": 478.5555555555552, "y": -47.666666666666686 },
+        "position": {
+          "x": 478.5555555555552,
+          "y": -47.666666666666686
+        },
         "id": "7SBWh6kxs6p1ZXxQ",
-        "inputs": { "entry": { "value": "effect,condition" } }
+        "inputs": {
+          "entry": {
+            "value": "effect,condition"
+          }
+        }
       },
       {
         "type": "execute-script",
-        "position": { "x": 1005.267676767676, "y": 58.936868686868536 },
+        "position": {
+          "x": 1005.267676767676,
+          "y": 58.936868686868536
+        },
         "id": "FxR5QChVGKXuHlVk",
         "custom": {
           "inputs": {
@@ -436,23 +484,43 @@
             "connection": "ZxdKeHGJd1pmBBiS:outputs:4B8FjqBhKbFE9PvG"
           }
         },
-        "outs": { "out": { "connection": "D7runevSoOuUnOJh:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "D7runevSoOuUnOJh:ins:in"
+          }
+        }
       },
       {
         "type": "split-boolean",
         "inputs": {
-          "input": { "connection": "FxR5QChVGKXuHlVk:outputs:V6VZsM2Ki074RVD6" }
+          "input": {
+            "connection": "FxR5QChVGKXuHlVk:outputs:V6VZsM2Ki074RVD6"
+          }
         },
-        "position": { "x": 1356.6414141414134, "y": 97.73232323232327 },
+        "position": {
+          "x": 1356.6414141414134,
+          "y": 97.73232323232327
+        },
         "id": "D7runevSoOuUnOJh",
-        "outs": { "true": { "connection": "yKtRbM4ypapSuuDT:ins:in" } }
+        "outs": {
+          "true": {
+            "connection": "yKtRbM4ypapSuuDT:ins:in"
+          }
+        }
       },
       {
         "type": "format-text",
         "state": "plain",
-        "position": { "x": 1772.7777777777776, "y": 100.70555555555552 },
+        "position": {
+          "x": 1772.7777777777776,
+          "y": 100.70555555555552
+        },
         "id": "Oib6d57AsodU4FR0",
-        "outs": { "out": { "connection": "PEXiYyM5Qoo77FZK:ins:in" } },
+        "outs": {
+          "out": {
+            "connection": "PEXiYyM5Qoo77FZK:ins:in"
+          }
+        },
         "custom": {
           "inputs": {
             "EhOg8swVOvjZDDqY": {
@@ -479,8 +547,12 @@
           }
         },
         "inputs": {
-          "jhufYqifVCmc1Tb7": { "value": "update" },
-          "plain": { "value": "@type:@slug, @type:@uuid" },
+          "jhufYqifVCmc1Tb7": {
+            "value": "update"
+          },
+          "plain": {
+            "value": "@type:@slug, @type:@uuid"
+          },
           "EhOg8swVOvjZDDqY": {
             "connection": "mosxx1pPt8nuHzjX:outputs:E85qTXVg1K7pfp77"
           },
@@ -491,19 +563,32 @@
       },
       {
         "type": "user-targets",
-        "position": { "x": 1566, "y": 84 },
+        "position": {
+          "x": 1566,
+          "y": 84
+        },
         "id": "yKtRbM4ypapSuuDT",
-        "inputs": { "user": { "connection": "9aCqz5VDSHTKRCXR:outputs:user" } },
-        "outs": { "out": { "connection": "Oib6d57AsodU4FR0:ins:in" } }
+        "inputs": {
+          "user": {
+            "connection": "9aCqz5VDSHTKRCXR:outputs:user"
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "Oib6d57AsodU4FR0:ins:in"
+          }
+        }
       },
       {
         "type": "user-value",
-        "position": { "x": 1128, "y": -19.25 },
+        "position": {
+          "x": 1128,
+          "y": -19.25
+        },
         "id": "9aCqz5VDSHTKRCXR"
       }
     ]
   },
-
   {
     "name": "[Trove] Exploration Activity",
     "folder": "Animations",
@@ -530,10 +615,21 @@
             }
           }
         },
-        "position": { "x": 494, "y": 173 },
+        "position": {
+          "x": 494,
+          "y": 173
+        },
         "id": "N1jWwM0mn4nV7sal",
-        "inputs": { "name": { "value": "preUpdateActor" } },
-        "outs": { "out": { "connection": "oY7wU4CJMLS7dqVB:ins:in" } }
+        "inputs": {
+          "name": {
+            "value": "preUpdateActor"
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "oY7wU4CJMLS7dqVB:ins:in"
+          }
+        }
       },
       {
         "type": "execute-script",
@@ -585,7 +681,10 @@
             }
           }
         },
-        "position": { "x": 732.9230769230769, "y": 143.4 },
+        "position": {
+          "x": 732.9230769230769,
+          "y": 143.4
+        },
         "id": "oY7wU4CJMLS7dqVB",
         "inputs": {
           "eyZJWTrSkGiuXP2L": {
@@ -598,19 +697,32 @@
             "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst actor = inputs[0]?.actor;\nconst update = inputs[1];\n\nconst itemID = update?.system?.exploration?.find(i => !actor?.system?.exploration?.includes(i))\n\nreturn [\n  {type: \"boolean\", value: update?.system?.exploration?.length >= actor?.system?.exploration?.length},\n  {type: \"item\", value: actor?.items?.get(itemID)},\n  {type: \"target\", isArray: true, value: actor ? actor?.getActiveTokens() : []},\n  {type: \"text\", isArray: true, value: actor ? Object.keys(actor?.rollOptions?.all) : []},\n];"
           }
         },
-        "outs": { "out": { "connection": "35pnpUFf0C6NVMg6:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "35pnpUFf0C6NVMg6:ins:in"
+          }
+        }
       },
       {
         "type": "execute-animation",
-        "position": { "x": 2002.25, "y": 155.25 },
+        "position": {
+          "x": 2002.25,
+          "y": 155.25
+        },
         "id": "FRJpjK1TCTJA6nWO",
         "inputs": {
           "actor": {
             "connection": "N1jWwM0mn4nV7sal:outputs:QtdX9QA9uZwQQufV"
           },
-          "targets": { "connection": "pxYyLpzPbjKAkOdx:outputs:targets" },
-          "item": { "connection": "oY7wU4CJMLS7dqVB:outputs:Y7RqNqf7Rr9vHkDh" },
-          "name": { "connection": "q9tG54BsBWB2jglK:outputs:result" },
+          "targets": {
+            "connection": "pxYyLpzPbjKAkOdx:outputs:targets"
+          },
+          "item": {
+            "connection": "oY7wU4CJMLS7dqVB:outputs:Y7RqNqf7Rr9vHkDh"
+          },
+          "name": {
+            "connection": "q9tG54BsBWB2jglK:outputs:result"
+          },
           "sources": {
             "connection": "oY7wU4CJMLS7dqVB:outputs:xR6FNCGJJjroldD9"
           }
@@ -618,18 +730,34 @@
       },
       {
         "type": "user-targets",
-        "position": { "x": 1479, "y": 154 },
+        "position": {
+          "x": 1479,
+          "y": 154
+        },
         "id": "pxYyLpzPbjKAkOdx",
-        "outs": { "out": { "connection": "q9tG54BsBWB2jglK:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "q9tG54BsBWB2jglK:ins:in"
+          }
+        }
       },
       {
         "type": "split-boolean",
-        "position": { "x": 1021.9230769230769, "y": 157.5 },
+        "position": {
+          "x": 1021.9230769230769,
+          "y": 157.5
+        },
         "id": "35pnpUFf0C6NVMg6",
         "inputs": {
-          "input": { "connection": "oY7wU4CJMLS7dqVB:outputs:jcyM4y0OQbY0xVQ0" }
+          "input": {
+            "connection": "oY7wU4CJMLS7dqVB:outputs:jcyM4y0OQbY0xVQ0"
+          }
         },
-        "outs": { "true": { "connection": "inaAVPthd65fzXt9:ins:in" } }
+        "outs": {
+          "true": {
+            "connection": "inaAVPthd65fzXt9:ins:in"
+          }
+        }
       },
       {
         "type": "extract-item",
@@ -653,12 +781,21 @@
             }
           }
         },
-        "position": { "x": 1236.923076923077, "y": 166.39999999999998 },
+        "position": {
+          "x": 1236.923076923077,
+          "y": 166.39999999999998
+        },
         "id": "inaAVPthd65fzXt9",
         "inputs": {
-          "input": { "connection": "oY7wU4CJMLS7dqVB:outputs:Y7RqNqf7Rr9vHkDh" }
+          "input": {
+            "connection": "oY7wU4CJMLS7dqVB:outputs:Y7RqNqf7Rr9vHkDh"
+          }
         },
-        "outs": { "out": { "connection": "pxYyLpzPbjKAkOdx:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "pxYyLpzPbjKAkOdx:ins:in"
+          }
+        }
       },
       {
         "type": "format-text",
@@ -687,19 +824,30 @@
             }
           }
         },
-        "position": { "x": 1696.173076923077, "y": 168.14999999999998 },
+        "position": {
+          "x": 1696.173076923077,
+          "y": 168.14999999999998
+        },
         "id": "q9tG54BsBWB2jglK",
         "inputs": {
           "UPCYzu69m33z1Nmr": {
             "connection": "inaAVPthd65fzXt9:outputs:fftJQKpEpRad9hNq"
           },
-          "plain": { "value": "@prefix:@uuid, @prefix:@slug" },
-          "O0dSvJYU8KgQCHv1": { "value": "exploration" },
+          "plain": {
+            "value": "@prefix:@uuid, @prefix:@slug"
+          },
+          "O0dSvJYU8KgQCHv1": {
+            "value": "exploration"
+          },
           "XD6v5Us37p3NzH0Z": {
             "connection": "inaAVPthd65fzXt9:outputs:rEXz7zCLb6ZvYUN1"
           }
         },
-        "outs": { "out": { "connection": "FRJpjK1TCTJA6nWO:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "FRJpjK1TCTJA6nWO:ins:in"
+          }
+        }
       }
     ]
   },
@@ -712,7 +860,10 @@
     "nodes": [
       {
         "type": "hook-called-event",
-        "position": { "x": 604, "y": 238 },
+        "position": {
+          "x": 604,
+          "y": 238
+        },
         "id": "dQIreei49BiVmqWo",
         "custom": {
           "outputs": {
@@ -726,14 +877,25 @@
           }
         },
         "inputs": {
-          "name": { "value": "createChatMessage" },
-          "gm": { "value": true }
+          "name": {
+            "value": "createChatMessage"
+          },
+          "gm": {
+            "value": true
+          }
         },
-        "outs": { "out": { "connection": "gVLmqm0XJHssdAwN:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "gVLmqm0XJHssdAwN:ins:in"
+          }
+        }
       },
       {
         "type": "execute-script",
-        "position": { "x": 838.9230769230769, "y": 232.39999999999998 },
+        "position": {
+          "x": 838.9230769230769,
+          "y": 232.39999999999998
+        },
         "id": "gVLmqm0XJHssdAwN",
         "custom": {
           "inputs": {
@@ -774,23 +936,39 @@
             "connection": "dQIreei49BiVmqWo:outputs:EuGTjOp8uwmKZldU"
           },
           "script": {
-            "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst msg = inputs[0]\n\nreturn [{type: \"boolean\", value: msg?.flags['pf2e-hud']?.action === 'recall-knowledge' || msg?.flags?.system?.context?.options?.some(r => r === 'action:recall-knowledge')}, {type: \"target\", value: msg?.token ?? msg?.actor}, {type: \"text\", isArray: true, value: msg?.flags?.system?.context?.options ?? []}];"
+            "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst msg = inputs[0]\n\nreturn [{type: \"boolean\", value: msg?.flags['pf2e-hud']?.action === 'recall-knowledge' || msg?.flags?.[game.system.id]?.context?.options?.some(r => r === 'action:recall-knowledge')}, {type: \"target\", value: msg?.token ?? msg?.actor}, {type: \"text\", isArray: true, value: msg?.flags?.[game.system.id]?.context?.options ?? []}];"
           }
         },
-        "outs": { "out": { "connection": "m6BgWbkVPh1Tb47B:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "m6BgWbkVPh1Tb47B:ins:in"
+          }
+        }
       },
       {
         "type": "split-boolean",
         "inputs": {
-          "input": { "connection": "gVLmqm0XJHssdAwN:outputs:oT4wFZeHB102hoIa" }
+          "input": {
+            "connection": "gVLmqm0XJHssdAwN:outputs:oT4wFZeHB102hoIa"
+          }
         },
-        "position": { "x": 1194, "y": 250.25 },
+        "position": {
+          "x": 1194,
+          "y": 250.25
+        },
         "id": "m6BgWbkVPh1Tb47B",
-        "outs": { "true": { "connection": "SW41D1OXFA7dqt9s:ins:in" } }
+        "outs": {
+          "true": {
+            "connection": "SW41D1OXFA7dqt9s:ins:in"
+          }
+        }
       },
       {
         "type": "execute-animation",
-        "position": { "x": 1451.923076923077, "y": 214.39999999999998 },
+        "position": {
+          "x": 1451.923076923077,
+          "y": 214.39999999999998
+        },
         "id": "SW41D1OXFA7dqt9s",
         "inputs": {
           "sources": {
@@ -799,7 +977,9 @@
           "options": {
             "connection": "gVLmqm0XJHssdAwN:outputs:6cJlYZX3VTDWkCXn"
           },
-          "name": { "value": "action:recall-knowledge" }
+          "name": {
+            "value": "action:recall-knowledge"
+          }
         }
       }
     ]
@@ -812,7 +992,10 @@
     "nodes": [
       {
         "type": "execute-animation",
-        "position": { "x": 1603.0240957839487, "y": 15.038917090688074 },
+        "position": {
+          "x": 1603.0240957839487,
+          "y": 15.038917090688074
+        },
         "id": "PEXiYyM5Qoo77FZK",
         "inputs": {
           "actor": {
@@ -821,11 +1004,15 @@
           "sources": {
             "connection": "mosxx1pPt8nuHzjX:outputs:Xk3O4efifslHIdqZ"
           },
-          "item": { "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL" },
+          "item": {
+            "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL"
+          },
           "options": {
             "connection": "mosxx1pPt8nuHzjX:outputs:Xk3O4efifslHIdqZ"
           },
-          "name": { "connection": "Oib6d57AsodU4FR0:outputs:result" },
+          "name": {
+            "connection": "Oib6d57AsodU4FR0:outputs:result"
+          },
           "gs6nXHfK2aKEIIIj": {
             "connection": "KzAh0MHKwO6oo8Y4:outputs:tipwK3ayLKbn8LM8"
           },
@@ -876,7 +1063,10 @@
       },
       {
         "type": "extract-item",
-        "position": { "x": 976.333373442149, "y": 22.619078082605142 },
+        "position": {
+          "x": 976.333373442149,
+          "y": 22.619078082605142
+        },
         "id": "mosxx1pPt8nuHzjX",
         "custom": {
           "outputs": {
@@ -923,13 +1113,22 @@
           }
         },
         "inputs": {
-          "input": { "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL" }
+          "input": {
+            "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL"
+          }
         },
-        "outs": { "out": { "connection": "Oib6d57AsodU4FR0:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "Oib6d57AsodU4FR0:ins:in"
+          }
+        }
       },
       {
         "type": "hook-called-event",
-        "position": { "x": 217.00000000000023, "y": 4.174603174603249 },
+        "position": {
+          "x": 217.00000000000023,
+          "y": 4.174603174603249
+        },
         "id": "ZxdKeHGJd1pmBBiS",
         "custom": {
           "outputs": {
@@ -956,12 +1155,23 @@
             }
           }
         },
-        "inputs": { "name": { "value": "preUpdateItem" } },
-        "outs": { "out": { "connection": "FxR5QChVGKXuHlVk:ins:in" } }
+        "inputs": {
+          "name": {
+            "value": "preUpdateItem"
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "FxR5QChVGKXuHlVk:ins:in"
+          }
+        }
       },
       {
         "type": "execute-script",
-        "position": { "x": 466.7676767676762, "y": 4.7225829725828135 },
+        "position": {
+          "x": 466.7676767676762,
+          "y": 4.7225829725828135
+        },
         "id": "FxR5QChVGKXuHlVk",
         "custom": {
           "inputs": {
@@ -1022,23 +1232,43 @@
             "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL"
           }
         },
-        "outs": { "out": { "connection": "D7runevSoOuUnOJh:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "D7runevSoOuUnOJh:ins:in"
+          }
+        }
       },
       {
         "type": "split-boolean",
-        "position": { "x": 756.9747474747469, "y": 22.68470418470423 },
+        "position": {
+          "x": 756.9747474747469,
+          "y": 22.68470418470423
+        },
         "id": "D7runevSoOuUnOJh",
-        "outs": { "true": { "connection": "mosxx1pPt8nuHzjX:ins:in" } },
+        "outs": {
+          "true": {
+            "connection": "mosxx1pPt8nuHzjX:ins:in"
+          }
+        },
         "inputs": {
-          "input": { "connection": "FxR5QChVGKXuHlVk:outputs:9SylGnZtvAPBnNst" }
+          "input": {
+            "connection": "FxR5QChVGKXuHlVk:outputs:9SylGnZtvAPBnNst"
+          }
         }
       },
       {
         "type": "format-text",
         "state": "plain",
-        "position": { "x": 1200.7777777777776, "y": 19.70555555555552 },
+        "position": {
+          "x": 1200.7777777777776,
+          "y": 19.70555555555552
+        },
         "id": "Oib6d57AsodU4FR0",
-        "outs": { "out": { "connection": "PEXiYyM5Qoo77FZK:ins:in" } },
+        "outs": {
+          "out": {
+            "connection": "PEXiYyM5Qoo77FZK:ins:in"
+          }
+        },
         "custom": {
           "inputs": {
             "jhufYqifVCmc1Tb7": {
@@ -1079,8 +1309,12 @@
           }
         },
         "inputs": {
-          "jhufYqifVCmc1Tb7": { "value": "reload" },
-          "plain": { "value": "@type:@a, @type:@b, @type:@c,  @type:@d" },
+          "jhufYqifVCmc1Tb7": {
+            "value": "reload"
+          },
+          "plain": {
+            "value": "@type:@a, @type:@b, @type:@c,  @type:@d"
+          },
           "EhOg8swVOvjZDDqY": {
             "connection": "mosxx1pPt8nuHzjX:outputs:E85qTXVg1K7pfp77"
           },
@@ -1108,7 +1342,10 @@
     "nodes": [
       {
         "type": "execute-animation",
-        "position": { "x": 1927.1907624506157, "y": 148.2055837573547 },
+        "position": {
+          "x": 1927.1907624506157,
+          "y": 148.2055837573547
+        },
         "id": "PEXiYyM5Qoo77FZK",
         "inputs": {
           "actor": {
@@ -1117,15 +1354,21 @@
           "sources": {
             "connection": "mosxx1pPt8nuHzjX:outputs:Xk3O4efifslHIdqZ"
           },
-          "item": { "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL" },
+          "item": {
+            "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL"
+          },
           "options": {
             "connection": "mosxx1pPt8nuHzjX:outputs:Xk3O4efifslHIdqZ"
           },
           "kW9rlifvGk20yyJP": {
             "connection": "FxR5QChVGKXuHlVk:outputs:t0XEao7zOBDbsfI2"
           },
-          "name": { "connection": "Oib6d57AsodU4FR0:outputs:result" },
-          "targets": { "connection": "FPcJKIikmmk6AH0X:outputs:targets" }
+          "name": {
+            "connection": "Oib6d57AsodU4FR0:outputs:result"
+          },
+          "targets": {
+            "connection": "FPcJKIikmmk6AH0X:outputs:targets"
+          }
         },
         "custom": {
           "inputs": {
@@ -1141,7 +1384,10 @@
       },
       {
         "type": "extract-item",
-        "position": { "x": 186.66670677548188, "y": 157.0000304635575 },
+        "position": {
+          "x": 186.66670677548188,
+          "y": 157.0000304635575
+        },
         "id": "mosxx1pPt8nuHzjX",
         "custom": {
           "outputs": {
@@ -1180,13 +1426,22 @@
           }
         },
         "inputs": {
-          "input": { "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL" }
+          "input": {
+            "connection": "ZxdKeHGJd1pmBBiS:outputs:TdOzBdcKWTlrReUL"
+          }
         },
-        "outs": { "out": { "connection": "FxR5QChVGKXuHlVk:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "FxR5QChVGKXuHlVk:ins:in"
+          }
+        }
       },
       {
         "type": "hook-called-event",
-        "position": { "x": -89.44444444444457, "y": 45 },
+        "position": {
+          "x": -89.44444444444457,
+          "y": 45
+        },
         "id": "ZxdKeHGJd1pmBBiS",
         "custom": {
           "outputs": {
@@ -1220,12 +1475,23 @@
             }
           }
         },
-        "inputs": { "name": { "value": "updateItem" } },
-        "outs": { "out": { "connection": "mosxx1pPt8nuHzjX:ins:in" } }
+        "inputs": {
+          "name": {
+            "value": "updateItem"
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "mosxx1pPt8nuHzjX:ins:in"
+          }
+        }
       },
       {
         "type": "execute-script",
-        "position": { "x": 558.267676767676, "y": 21.936868686868536 },
+        "position": {
+          "x": 558.267676767676,
+          "y": 21.936868686868536
+        },
         "id": "FxR5QChVGKXuHlVk",
         "custom": {
           "inputs": {
@@ -1279,23 +1545,43 @@
             "connection": "ZxdKeHGJd1pmBBiS:outputs:VqcmKnReZYiFwxjK"
           }
         },
-        "outs": { "out": { "connection": "D7runevSoOuUnOJh:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "D7runevSoOuUnOJh:ins:in"
+          }
+        }
       },
       {
         "type": "split-boolean",
         "inputs": {
-          "input": { "connection": "FxR5QChVGKXuHlVk:outputs:V6VZsM2Ki074RVD6" }
+          "input": {
+            "connection": "FxR5QChVGKXuHlVk:outputs:V6VZsM2Ki074RVD6"
+          }
         },
-        "position": { "x": 1069.6414141414134, "y": 111.73232323232327 },
+        "position": {
+          "x": 1069.6414141414134,
+          "y": 111.73232323232327
+        },
         "id": "D7runevSoOuUnOJh",
-        "outs": { "true": { "connection": "FPcJKIikmmk6AH0X:ins:in" } }
+        "outs": {
+          "true": {
+            "connection": "FPcJKIikmmk6AH0X:ins:in"
+          }
+        }
       },
       {
         "type": "format-text",
         "state": "plain",
-        "position": { "x": 1595.7777777777776, "y": 151.70555555555552 },
+        "position": {
+          "x": 1595.7777777777776,
+          "y": 151.70555555555552
+        },
         "id": "Oib6d57AsodU4FR0",
-        "outs": { "out": { "connection": "PEXiYyM5Qoo77FZK:ins:in" } },
+        "outs": {
+          "out": {
+            "connection": "PEXiYyM5Qoo77FZK:ins:in"
+          }
+        },
         "custom": {
           "inputs": {
             "EhOg8swVOvjZDDqY": {
@@ -1329,7 +1615,9 @@
           }
         },
         "inputs": {
-          "jhufYqifVCmc1Tb7": { "value": "update" },
+          "jhufYqifVCmc1Tb7": {
+            "value": "update"
+          },
           "plain": {
             "value": "@type:@slug, @type:@slug:@selection, @type:@uuid, @type:@uuid:@selection"
           },
@@ -1346,14 +1634,28 @@
       },
       {
         "type": "user-targets",
-        "position": { "x": 1342, "y": 134 },
+        "position": {
+          "x": 1342,
+          "y": 134
+        },
         "id": "FPcJKIikmmk6AH0X",
-        "inputs": { "user": { "connection": "GnAfGaMR0wnb8k1t:outputs:user" } },
-        "outs": { "out": { "connection": "Oib6d57AsodU4FR0:ins:in" } }
+        "inputs": {
+          "user": {
+            "connection": "GnAfGaMR0wnb8k1t:outputs:user"
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "Oib6d57AsodU4FR0:ins:in"
+          }
+        }
       },
       {
         "type": "user-value",
-        "position": { "x": 1039, "y": 207 },
+        "position": {
+          "x": 1039,
+          "y": 207
+        },
         "id": "GnAfGaMR0wnb8k1t"
       }
     ]
@@ -1367,7 +1669,10 @@
     "nodes": [
       {
         "type": "execute-animation",
-        "position": { "x": 1233.0777873312713, "y": 225.95560949113622 },
+        "position": {
+          "x": 1233.0777873312713,
+          "y": 225.95560949113622
+        },
         "id": "zJiAEHL0uEXPz5FL",
         "custom": {
           "inputs": {
@@ -1394,25 +1699,51 @@
           "5E6lWUteSYs0PMsw": {
             "connection": "NNGbeJ0Gi5YfgOol:outputs:outcome"
           },
-          "options": { "connection": "NNGbeJ0Gi5YfgOol:outputs:options" },
-          "item": { "connection": "NNGbeJ0Gi5YfgOol:outputs:item" },
-          "sources": { "connection": "NNGbeJ0Gi5YfgOol:outputs:roller" },
-          "actor": { "connection": "NNGbeJ0Gi5YfgOol:outputs:origin" },
-          "name": { "connection": "y9ZGBIEvTd1yHNzy:outputs:HyrCM6TXeQ5m2djZ" },
-          "targets": { "connection": "EfXnSkat8VAnv3eW:outputs:targets" }
+          "options": {
+            "connection": "NNGbeJ0Gi5YfgOol:outputs:options"
+          },
+          "item": {
+            "connection": "NNGbeJ0Gi5YfgOol:outputs:item"
+          },
+          "sources": {
+            "connection": "NNGbeJ0Gi5YfgOol:outputs:roller"
+          },
+          "actor": {
+            "connection": "NNGbeJ0Gi5YfgOol:outputs:origin"
+          },
+          "name": {
+            "connection": "y9ZGBIEvTd1yHNzy:outputs:HyrCM6TXeQ5m2djZ"
+          },
+          "targets": {
+            "connection": "EfXnSkat8VAnv3eW:outputs:targets"
+          }
         }
       },
       {
         "type": "check-roll-event",
-        "position": { "x": 480.6666522503878, "y": 226.66664600372314 },
+        "position": {
+          "x": 480.6666522503878,
+          "y": 226.66664600372314
+        },
         "id": "NNGbeJ0Gi5YfgOol",
-        "outs": { "out": { "connection": "y9ZGBIEvTd1yHNzy:ins:in" } },
-        "inputs": { "for": { "value": "skill-check" } },
+        "outs": {
+          "out": {
+            "connection": "y9ZGBIEvTd1yHNzy:ins:in"
+          }
+        },
+        "inputs": {
+          "for": {
+            "value": "skill-check"
+          }
+        },
         "state": "check"
       },
       {
         "type": "execute-script",
-        "position": { "x": 741, "y": 227 },
+        "position": {
+          "x": 741,
+          "y": 227
+        },
         "id": "y9ZGBIEvTd1yHNzy",
         "custom": {
           "inputs": {
@@ -1442,13 +1773,24 @@
             "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst options = inputs[0];\nconst names = options.filter(ro => ro.startsWith(\"action:\")).join(', ')\nreturn [{type: \"text\", value: names}];"
           }
         },
-        "outs": { "out": { "connection": "EfXnSkat8VAnv3eW:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "EfXnSkat8VAnv3eW:ins:in"
+          }
+        }
       },
       {
         "type": "user-targets",
-        "position": { "x": 1016.8181818181816, "y": 226.27272727272725 },
+        "position": {
+          "x": 1016.8181818181816,
+          "y": 226.27272727272725
+        },
         "id": "EfXnSkat8VAnv3eW",
-        "outs": { "out": { "connection": "zJiAEHL0uEXPz5FL:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "zJiAEHL0uEXPz5FL:ins:in"
+          }
+        }
       }
     ]
   },
@@ -1461,7 +1803,10 @@
     "nodes": [
       {
         "type": "execute-animation",
-        "position": { "x": 932.4414848662254, "y": 12.62226598527684 },
+        "position": {
+          "x": 932.4414848662254,
+          "y": 12.62226598527684
+        },
         "id": "zJiAEHL0uEXPz5FL",
         "inputs": {
           "1NXZ8AH8e79Nfdaq": {
@@ -1491,14 +1836,23 @@
           "options": {
             "connection": "SD3dS8jXMDz7XxE3:outputs:gdcgWWTTBAScdwGf"
           },
-          "item": { "connection": "SD3dS8jXMDz7XxE3:outputs:MenvkPsmkOSfatQJ" },
-          "name": { "connection": "kopaP7iWiPBibSrv:outputs:result" },
-          "actor": { "connection": "SD3dS8jXMDz7XxE3:outputs:keuRxdnim28rxq5L" }
+          "item": {
+            "connection": "SD3dS8jXMDz7XxE3:outputs:MenvkPsmkOSfatQJ"
+          },
+          "name": {
+            "connection": "kopaP7iWiPBibSrv:outputs:result"
+          },
+          "actor": {
+            "connection": "SD3dS8jXMDz7XxE3:outputs:keuRxdnim28rxq5L"
+          }
         }
       },
       {
         "type": "hook-called-event",
-        "position": { "x": -480, "y": 8 },
+        "position": {
+          "x": -480,
+          "y": 8
+        },
         "id": "NVw98hipCZjZu9I0",
         "custom": {
           "outputs": {
@@ -1512,14 +1866,25 @@
           }
         },
         "inputs": {
-          "name": { "value": "createChatMessage" },
-          "gm": { "value": true }
+          "name": {
+            "value": "createChatMessage"
+          },
+          "gm": {
+            "value": true
+          }
         },
-        "outs": { "out": { "connection": "03VpfBEpU0Ke7ZoU:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "03VpfBEpU0Ke7ZoU:ins:in"
+          }
+        }
       },
       {
         "type": "execute-script",
-        "position": { "x": -232, "y": 9 },
+        "position": {
+          "x": -232,
+          "y": 9
+        },
         "id": "03VpfBEpU0Ke7ZoU",
         "custom": {
           "inputs": {
@@ -1546,14 +1911,21 @@
             "connection": "NVw98hipCZjZu9I0:outputs:6ssDORYrtuDo5mk4"
           },
           "script": {
-            "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst msg = inputs[0];\n\nreturn [\n  { type: \"boolean\", value: \n    msg?.item?.type === 'spell'\n    && !msg?.isRoll\n    && !msg?.flags?.system?.appliedDamage\n    && msg?.token\n  },\n];"
+            "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst msg = inputs[0];\n\nreturn [\n  { type: \"boolean\", value: \n    msg?.item?.type === 'spell'\n    && !msg?.isRoll\n    && !msg?.flags?.[game.system.id]?.appliedDamage\n    && msg?.token\n  },\n];"
           }
         },
-        "outs": { "out": { "connection": "xW4HXf7HurL1mvYp:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "xW4HXf7HurL1mvYp:ins:in"
+          }
+        }
       },
       {
         "type": "execute-script",
-        "position": { "x": 335, "y": 16 },
+        "position": {
+          "x": 335,
+          "y": 16
+        },
         "id": "SD3dS8jXMDz7XxE3",
         "custom": {
           "inputs": {
@@ -1618,20 +1990,36 @@
             "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst msg = inputs[0];\n\nconst isDamageRoll = msg?.isDamageRoll;\nconst item = msg?.item;\nconst token = msg?.token;\nconst rollOptions = [msg?.flags?.[game.system.id]?.origin?.rollOptions, Object.keys(msg?.actor?.rollOptions?.all)].flat();\nconst slug = msg?.item?.slug ?? game?.pf2e?.system?.sluggify(msg?.item?.name)\nconst uuid = msg?.item?.uuid;\n\nconst toolbeltTargets = msg?.flags?.[\"pf2e-toolbelt\"]?.targetHelper?.targets.map(uuid => canvas.tokens.placeables.find(t => t?.document?.uuid === uuid))\nlet targets = toolbeltTargets?.length > 0 ? toolbeltTargets : (msg?.target ? [msg?.target] : [])\nif (targets?.length <= 0) {\n  targets = Array.from(msg?.author?.targets ?? 0);\n}\n\n\nreturn [\n  { type: \"text\", value: slug },\n  { type: \"target\", value: token },\n  { type: \"target\", isArray: true, value: targets },\n  { type: \"item\", value: item },\n  { type: \"text\", isArray: true, value: rollOptions },\n  { type: \"text\", value: uuid },\n];"
           }
         },
-        "outs": { "out": { "connection": "kopaP7iWiPBibSrv:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "kopaP7iWiPBibSrv:ins:in"
+          }
+        }
       },
       {
         "type": "split-boolean",
         "inputs": {
-          "input": { "connection": "03VpfBEpU0Ke7ZoU:outputs:PKCr5b5ZcMMpMMo6" }
+          "input": {
+            "connection": "03VpfBEpU0Ke7ZoU:outputs:PKCr5b5ZcMMpMMo6"
+          }
         },
-        "position": { "x": 90, "y": 29.25 },
+        "position": {
+          "x": 90,
+          "y": 29.25
+        },
         "id": "xW4HXf7HurL1mvYp",
-        "outs": { "true": { "connection": "SD3dS8jXMDz7XxE3:ins:in" } }
+        "outs": {
+          "true": {
+            "connection": "SD3dS8jXMDz7XxE3:ins:in"
+          }
+        }
       },
       {
         "type": "format-text",
-        "position": { "x": 614.9230769230769, "y": 28.399999999999977 },
+        "position": {
+          "x": 614.9230769230769,
+          "y": 28.399999999999977
+        },
         "id": "kopaP7iWiPBibSrv",
         "custom": {
           "inputs": {
@@ -1659,16 +2047,24 @@
           }
         },
         "inputs": {
-          "ThIbsXN3qb3X2Zfq": { "value": "spell" },
+          "ThIbsXN3qb3X2Zfq": {
+            "value": "spell"
+          },
           "lv9XTTitQYmpHlEX": {
             "connection": "SD3dS8jXMDz7XxE3:outputs:Ue6LY90NJ8Hyz24k"
           },
-          "plain": { "value": "@a:@b, @a:@c" },
+          "plain": {
+            "value": "@a:@b, @a:@c"
+          },
           "bub1AOPpVGz9AkkF": {
             "connection": "SD3dS8jXMDz7XxE3:outputs:RVeNBLxZTj7V4rnP"
           }
         },
-        "outs": { "out": { "connection": "zJiAEHL0uEXPz5FL:ins:in" } }
+        "outs": {
+          "out": {
+            "connection": "zJiAEHL0uEXPz5FL:ins:in"
+          }
+        }
       }
     ]
   },

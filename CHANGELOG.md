@@ -1,9 +1,18 @@
 ## Unreleased
 
+## 1.2.0
+
+- **Animations**
+  - **Updated**
+    - (@ChasarooniZ) Encumbered _Modified for better support of JB2a Free_
 - **New**
-  - Added Trove specific Trigger Name suggestions
+  - Added Trove specific Trigger Name suggestions for the following trove specific triggers
+    - `reload`, `spell`, `exploration`, `damage-roll`. `damage-roll-addon`
+  - Added french translation (🌐 @rectulo, @RadicalBlue)
 - **Updated**
-  - Udpated minimum required `Trigger Animations` to `1.0.2`
+  - Updated minimum required `Trigger Animations` to `1.0.2`
+  - Fixed improper flag changes to `Recall Knowledge` trigger introduced in `1.1.0`
+    - Fixed this flag issue in a few other triggers
 
 ## 1.1.1
 

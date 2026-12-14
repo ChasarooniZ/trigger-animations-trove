@@ -283,7 +283,7 @@
       "id": "1OzncEz0gJtsK7XR",
       "inputs": {
         "file": {
-          "value": "jb2a.particles.inward.orange.01.02"
+          "value": "jb2a.particles.inward.greenyellow.01.02"
         },
         "effect": {
           "connection": "fOQmLPBTOTwEancN:outputs:effect"

@@ -31,6 +31,7 @@ Hooks.once("init", async function () {
         });
       }
     }
+    registerNameSuggesters();
   });
 
   Hooks.once("triggerEngine.ready", async () => {
@@ -120,4 +121,36 @@ function registerPresets() {
   //   },
   //   true,
   // );
+}
+
+function registerNameSuggesters() {
+  globalThis.triggerAnimations.api.registerTriggerNames(MODULE_ID, (item) => {
+    const nameSuggestions = [];
+    if (item?.type === "spell") {
+      nameSuggestions.push(`spell:${item.slug}`, `spell:${item.uuid}`);
+    }
+    if (item.system.traits.value.includes("exploration")) {
+      nameSuggestions.push(
+        `exploration:${item.slug}`,
+        `exploration:${item.uuid}`,
+      );
+    }
+    if (!item.system?.ammo?.builtIn && item.system?.ammo?.capacity) {
+      nameSuggestions.push(`reload:${item.slug}`, `reload:${item.uuid}`);
+    }
+    if (
+      item.system?.damage?.[0] ||
+      item.type === "weapon" ||
+      item.description.includes("Damage[")
+    ) {
+      nameSuggestions.push(
+        `damage-roll:${item.slug}`,
+        `damage-roll:${item.uuid}`,
+      );
+    }
+    if (item.system?.rules?.some((rule) => rule?.key === "DamageDice")) {
+      nameSuggestions.push(`damage-roll-addon:${item.slug}`);
+    }
+    return nameSuggestions;
+  });
 }
