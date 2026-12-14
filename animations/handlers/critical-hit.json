@@ -1,0 +1,171 @@
+{
+  "id": "tz4iXaZWW4zGNqj6",
+  "name": "Critical Hit",
+  "folder": "Misc",
+  "priority": 0,
+  "description": "<p>Created by @Chasarooni</p>",
+  "nodes": [
+    {
+      "id": "lQrJWvyQGgbJh8C6",
+      "position": {
+        "x": 0,
+        "y": 206.28571428571365
+      },
+      "type": "animation-event",
+      "inputs": {
+        "name": {
+          "value": "attack-roll-addon:criticalSuccess"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "b20Zl5GdXN7fmBHR:ins:in"
+        }
+      }
+    },
+    {
+      "type": "snd-flow",
+      "inputs": {
+        "preset": {
+          "value": "troveSound"
+        },
+        "sound": {
+          "connection": "SlSZsu1OS9BnV0pY:outputs:sound"
+        }
+      },
+      "position": {
+        "x": 1050.0119047619046,
+        "y": 209.6666666666664
+      },
+      "id": "rdpAFmn89ZyghEoR",
+      "outs": {
+        "out": {
+          "connection": "ky2pWEGD899iXIOV:ins:in"
+        }
+      }
+    },
+    {
+      "type": "play",
+      "position": {
+        "x": 1335,
+        "y": 215.83333333333314
+      },
+      "id": "ky2pWEGD899iXIOV",
+      "inputs": {
+        "local": {
+          "value": true
+        },
+        "preload": {
+          "value": false
+        }
+      }
+    },
+    {
+      "type": "ez-effect",
+      "position": {
+        "x": 439,
+        "y": 212
+      },
+      "id": "b20Zl5GdXN7fmBHR",
+      "inputs": {
+        "item": {
+          "connection": "Tw3BrYbDSlhB6ZX6:outputs:entry"
+        },
+        "persist": {
+          "value": false
+        },
+        "target": {
+          "connection": "lQrJWvyQGgbJh8C6:outputs:targets"
+        },
+        "file": {
+          "value": "jb2a.ui.critical.red"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "SlSZsu1OS9BnV0pY:ins:in"
+        }
+      }
+    },
+    {
+      "type": "ez-sound",
+      "position": {
+        "x": 773.166666666667,
+        "y": 210.83333333333337
+      },
+      "id": "SlSZsu1OS9BnV0pY",
+      "inputs": {
+        "file": {
+          "value": "ggg-sfx.misc.critical.melee.01"
+        },
+        "item": {
+          "connection": "dxkbWbxyCLPfRpt1:outputs:entry"
+        },
+        "location": {
+          "connection": "aCy6FNggyqjTDpBM:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "rdpAFmn89ZyghEoR:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "lQrJWvyQGgbJh8C6:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 318.16666666666697,
+        "y": 394.1666666666667
+      },
+      "id": "Tw3BrYbDSlhB6ZX6"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "lQrJWvyQGgbJh8C6:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 592.166666666667,
+        "y": 165.16666666666663
+      },
+      "id": "dxkbWbxyCLPfRpt1"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "lQrJWvyQGgbJh8C6:outputs:targets"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 598,
+        "y": 113.99999999999989
+      },
+      "id": "aCy6FNggyqjTDpBM"
+    }
+  ],
+  "variables": {
+    "lQrJWvyQGgbJh8C6:outputs:sources": {
+      "isArray": true,
+      "label": "Sources",
+      "type": "target"
+    },
+    "lQrJWvyQGgbJh8C6:outputs:targets": {
+      "isArray": true,
+      "label": "Targets",
+      "type": "target"
+    },
+    "lQrJWvyQGgbJh8C6:outputs:item": {
+      "isArray": false,
+      "label": "Item",
+      "type": "item"
+    }
+  }
+}

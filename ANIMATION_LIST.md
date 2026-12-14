@@ -278,6 +278,7 @@
 
 ### Basic Actions
 
+- Balance 🔊🆓✅ (✍🏼 @Chasarooni)
 - Demoralize 🔊🆓✅ (✍🏼 @Chasarooni)
 - Grapple 🔊🆓✅ (✍🏼 @Chasarooni)
 - Identify Magic 🔊🆓✅ (✍🏼 @Chasarooni)
@@ -404,6 +405,8 @@
 #### Archetype Feats
 
 ### Strikes
+
+- Critical Hit 🔊🆓✅ (✍🏼 @Chasarooni)
 
 #### Unarmed Strikes
 

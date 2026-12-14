@@ -7,8 +7,8 @@
     {
       "id": "5Yy2lI6uhThGLmVb",
       "position": {
-        "x": -60.785714285714334,
-        "y": 136.3571428571429
+        "x": -54.785714285714334,
+        "y": 144.3571428571429
       },
       "type": "animation-event",
       "custom": {
@@ -41,7 +41,7 @@
       }
     },
     {
-      "type": "execute-animation",
+      "type": "execute-animation-ta",
       "position": {
         "x": 1492.2499999999998,
         "y": 190.25
@@ -95,6 +95,11 @@
         },
         "item": {
           "connection": "Dgsjbu22A3ZFjr1n:outputs:cVoi0vGSYMkcIScZ"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "UQP9LD3xypA5B00s:ins:in"
         }
       }
     },
@@ -358,12 +363,12 @@
       },
       "outs": {
         "out": {
-          "connection": "nFXkggoXBJocEd9k:ins:in"
+          "connection": "VzAKIgRYxAHHMhcX:ins:in"
         }
       }
     },
     {
-      "type": "execute-animation",
+      "type": "execute-animation-ta",
       "position": {
         "x": 1497,
         "y": -177
@@ -414,6 +419,11 @@
         },
         "1NXZ8AH8e79Nfdaq": {
           "connection": "5Yy2lI6uhThGLmVb:outputs:ovMBNPEPnEjbEwll"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "qAlFW8qPva583YTU:ins:in"
         }
       }
     },
@@ -489,34 +499,158 @@
       }
     },
     {
-      "type": "console-log",
-      "position": {
-        "x": 1252.9567948867584,
-        "y": -358.992644527164
+      "inputs": {
+        "entry": {
+          "connection": "5Yy2lI6uhThGLmVb:outputs:ZrHkSL40BzrijFjr"
+        }
       },
-      "id": "nFXkggoXBJocEd9k",
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1824.3333333333333,
+        "y": 272.6666666666665
+      },
+      "id": "P2T2SD0NFB5ackeT"
+    },
+    {
+      "type": "execute-animation-ta",
+      "position": {
+        "x": 2269.8927738927737,
+        "y": 187.0666666666665
+      },
+      "id": "qf91TupJMUejgATa",
+      "inputs": {
+        "name": {
+          "connection": "UQP9LD3xypA5B00s:outputs:result"
+        },
+        "actor": {
+          "connection": "5Yy2lI6uhThGLmVb:outputs:actor"
+        },
+        "sources": {
+          "connection": "5Yy2lI6uhThGLmVb:outputs:sources"
+        },
+        "targets": {
+          "connection": "5Yy2lI6uhThGLmVb:outputs:targets"
+        },
+        "item": {
+          "connection": "Dgsjbu22A3ZFjr1n:outputs:cVoi0vGSYMkcIScZ"
+        },
+        "options": {
+          "connection": "5Yy2lI6uhThGLmVb:outputs:options"
+        }
+      }
+    },
+    {
+      "type": "execute-animation-ta",
+      "position": {
+        "x": 2265.8018648018647,
+        "y": -174.1454545454547
+      },
+      "id": "OYJKxjku50jjQoI5",
+      "inputs": {
+        "name": {
+          "connection": "qAlFW8qPva583YTU:outputs:result"
+        },
+        "actor": {
+          "connection": "5Yy2lI6uhThGLmVb:outputs:actor"
+        },
+        "sources": {
+          "connection": "5Yy2lI6uhThGLmVb:outputs:sources"
+        },
+        "targets": {
+          "connection": "5Yy2lI6uhThGLmVb:outputs:targets"
+        },
+        "item": {
+          "connection": "5Yy2lI6uhThGLmVb:outputs:item"
+        },
+        "options": {
+          "connection": "5Yy2lI6uhThGLmVb:outputs:options"
+        }
+      }
+    },
+    {
+      "type": "format-text",
       "custom": {
         "inputs": {
-          "XeLBbV5yqvh8wOTN": {
-            "id": "XeLBbV5yqvh8wOTN",
-            "isArray": false,
-            "label": "Formatted",
-            "slug": "input",
+          "Nm03otBCe51N3prB": {
+            "id": "Nm03otBCe51N3prB",
+            "input": "outcome",
+            "label": "outcome",
+            "slug": "variable",
             "type": "text"
           }
         }
       },
+      "position": {
+        "x": 1958.923076923076,
+        "y": 204.12727272727267
+      },
+      "id": "UQP9LD3xypA5B00s",
       "inputs": {
-        "XeLBbV5yqvh8wOTN": {
-          "connection": "RC7BXy8SqkcQJBOT:outputs:result"
+        "Nm03otBCe51N3prB": {
+          "connection": "P2T2SD0NFB5ackeT:outputs:entry"
+        },
+        "plain": {
+          "value": "attack-roll-addon:@outcome"
         }
       },
       "outs": {
         "out": {
-          "connection": "VzAKIgRYxAHHMhcX:ins:in"
+          "connection": "qf91TupJMUejgATa:ins:in"
         }
       }
+    },
+    {
+      "type": "format-text",
+      "custom": {
+        "inputs": {
+          "Nm03otBCe51N3prB": {
+            "id": "Nm03otBCe51N3prB",
+            "input": "outcome",
+            "label": "outcome",
+            "slug": "variable",
+            "type": "text"
+          }
+        }
+      },
+      "position": {
+        "x": 1948.9230769230758,
+        "y": -156.7818181818182
+      },
+      "id": "qAlFW8qPva583YTU",
+      "inputs": {
+        "plain": {
+          "value": "attack-roll-addon:@outcome"
+        },
+        "Nm03otBCe51N3prB": {
+          "connection": "q1Ao4QK3jsIBbpaL:outputs:entry"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "OYJKxjku50jjQoI5:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "5Yy2lI6uhThGLmVb:outputs:ZrHkSL40BzrijFjr"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1817.727272727272,
+        "y": -78.63636363636368
+      },
+      "id": "q1Ao4QK3jsIBbpaL"
     }
   ],
-  "id": "KlN1gwp9NN7DSxmW"
+  "id": "ziN4nTWUHjCv9tn0",
+  "variables": {
+    "5Yy2lI6uhThGLmVb:outputs:ZrHkSL40BzrijFjr": {
+      "isArray": false,
+      "label": "Outcome",
+      "type": "any"
+    }
+  }
 }

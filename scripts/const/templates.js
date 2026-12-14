@@ -1453,7 +1453,7 @@ export const TEMPLATES = {
       },
     }),
   },
-  TELEPORT: {
+  TELEPORT: JSON.stringify({
     nodes: [
       {
         id: "GKlnegJ4I1qljK5Z",
@@ -2256,5 +2256,5 @@ export const TEMPLATES = {
         type: "text",
       },
     },
-  },
+  }),
 };

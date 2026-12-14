@@ -1,0 +1,209 @@
+{
+  "name": "Balance",
+  "folder": "Basic Actions",
+  "priority": 0,
+  "description": "<p>Created by @Chasarooni</p>",
+  "nodes": [
+    {
+      "id": "DWpgB6x3056UIIIM",
+      "position": {
+        "x": 400,
+        "y": 200
+      },
+      "type": "animation-event",
+      "inputs": {
+        "name": {
+          "value": "action:balance"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "fb8uCdF5PEEY1D9E:ins:in"
+        }
+      },
+      "custom": {
+        "outputs": {
+          "w690yHD30ERObna8": {
+            "id": "w690yHD30ERObna8",
+            "label": "Outcome",
+            "slug": "path",
+            "isArray": false,
+            "type": "text"
+          }
+        }
+      }
+    },
+    {
+      "type": "motion",
+      "position": {
+        "x": 671.9230769230769,
+        "y": 204.5
+      },
+      "id": "fb8uCdF5PEEY1D9E",
+      "inputs": {
+        "item": {
+          "connection": "DWpgB6x3056UIIIM:outputs:item"
+        },
+        "target": {
+          "connection": "DWpgB6x3056UIIIM:outputs:sources"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "FSdrWmgymtXWjqiG:ins:in"
+        }
+      }
+    },
+    {
+      "type": "motion-oscillate",
+      "inputs": {
+        "motion": {
+          "connection": "fb8uCdF5PEEY1D9E:outputs:motion"
+        },
+        "period": {
+          "value": 400
+        },
+        "waveform": {
+          "value": "triangle"
+        },
+        "fadeInDuration": {
+          "value": 40
+        },
+        "fadeOutDuration": {
+          "value": 80
+        },
+        "rotationAmplitude": {
+          "value": 6
+        }
+      },
+      "position": {
+        "x": 975,
+        "y": 201.25
+      },
+      "id": "FSdrWmgymtXWjqiG",
+      "outs": {
+        "out": {
+          "connection": "XinN4X2O2NTT0rzW:ins:in"
+        }
+      }
+    },
+    {
+      "type": "play",
+      "position": {
+        "x": 2457.25641025641,
+        "y": 221.83333333333331
+      },
+      "id": "KZSDRCdyqVXaeliJ",
+      "inputs": {
+        "local": {
+          "value": true
+        },
+        "preload": {
+          "value": false
+        }
+      }
+    },
+    {
+      "type": "motion",
+      "position": {
+        "x": 1495.923076923077,
+        "y": 196.5
+      },
+      "id": "XinN4X2O2NTT0rzW",
+      "inputs": {
+        "target": {
+          "connection": "DWpgB6x3056UIIIM:outputs:sources"
+        },
+        "item": {
+          "connection": "DWpgB6x3056UIIIM:outputs:item"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "0AjMMxwALHo4m0CF:ins:in"
+        }
+      }
+    },
+    {
+      "type": "texts-match",
+      "position": {
+        "x": 1779.428571428571,
+        "y": 214.15873015873007
+      },
+      "id": "0AjMMxwALHo4m0CF",
+      "inputs": {
+        "b": {
+          "value": "criticalFailure"
+        },
+        "a": {
+          "connection": "jHgd6038xKuez24j:outputs:entry"
+        }
+      },
+      "outs": {
+        "true": {
+          "connection": "QtmwVTvdlE5cd9pV:ins:in"
+        },
+        "false": {
+          "connection": "KZSDRCdyqVXaeliJ:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "DWpgB6x3056UIIIM:outputs:w690yHD30ERObna8"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1650.1904761904761,
+        "y": 156.8888888888889
+      },
+      "id": "jHgd6038xKuez24j"
+    },
+    {
+      "type": "motion-rotate",
+      "position": {
+        "x": 2120.7802197802202,
+        "y": -79.15555555555557
+      },
+      "id": "QtmwVTvdlE5cd9pV",
+      "outs": {
+        "out": {
+          "connection": "KZSDRCdyqVXaeliJ:ins:in"
+        }
+      },
+      "inputs": {
+        "ease": {
+          "value": "easeOutCubic"
+        },
+        "easeOut": {
+          "value": "easeInSine"
+        },
+        "motion": {
+          "connection": "XinN4X2O2NTT0rzW:outputs:motion"
+        },
+        "delay": {
+          "value": 1000
+        },
+        "duration": {
+          "value": 250
+        },
+        "returnDuration": {
+          "value": 500
+        },
+        "returnWaypoints": {
+          "value": "{\n  \n}"
+        }
+      }
+    }
+  ],
+  "id": "ZyJnR8lWbwgC4Bfo",
+  "variables": {
+    "DWpgB6x3056UIIIM:outputs:w690yHD30ERObna8": {
+      "isArray": false,
+      "label": "Outcome",
+      "type": "text"
+    }
+  }
+}

@@ -1,5 +1,16 @@
 ## Unreleased
 
+## 1.1.1
+
+- **Animations**
+  - **New**
+    - (Chasarooni) Critical Hit, Balance
+  - **Updated**
+    - (Chasarooni) Blur, Tumble Through _fixed preload warning_
+- **Updated**
+  - Fixed `Teleport` `Animation Template` being misinputted (🐛 @MrVauxs, @Tonval)
+  - Fixed `Spell Message` trigger passing invalid Roll Options (@Chasarooni)
+
 ## 1.1.0
 
 - **Animations**
@@ -79,7 +90,7 @@ _Initial release_
     - Haunting Hymn _Add casting animation_ (@ChasarooniZ)
 - **Updated**
   - Fixed `Cast Spell` to better support emanations
-  - Updated triggers `Recall Knowledge`, `Effect / Condition Badge Update`, `Roll Option Update`,` Reload` `Spell Message` to only fire once as opposed to once per active user
+  - Updated triggers `Recall Knowledge`, `Effect / Condition Badge Update`, `Roll Option Update`,`Reload` `Spell Message` to only fire once as opposed to once per active user
   - `Skill Action Check` now properly passes targets
 
 ## 0.13.0
