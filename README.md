@@ -11,7 +11,7 @@
 
 ### Features
 
-Pack of animations for Trigger Animations! See the fully supported list [here](/ANIMATION_LIST.md)
+Pack of animations for [Trigger Animations](https://github.com/MrVauxs/trigger-animations)! See the fully supported list [here](/ANIMATION_LIST.md)
 
 It also supports a set of automatic token image updates for spells like Insect Form, see the list [here](/TOKEN_IMAGES.md)
 
