@@ -34,6 +34,7 @@
         "id": "trigger-animations",
         "name": "Trigger Animations",
         "type": "module",
+        "compatibility": {
           "minimum": "1.0.2"
         }
       },
