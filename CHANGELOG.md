@@ -1,5 +1,10 @@
 ## Unreleased
 
+- **New**
+  - Added Trove specific Trigger Name suggestions
+- **Updated**
+  - Udpated minimum required `Trigger Animations` to `1.0.2`
+
 ## 1.1.1
 
 - **Animations**

@@ -34,9 +34,7 @@
         "id": "trigger-animations",
         "name": "Trigger Animations",
         "type": "module",
-        "manifest": "https://raw.githubusercontent.com/MrVauxs/trigger-animations/latest/releases/module.json",
-        "compatibility": {
-          "minimum": "1.0.0"
+          "minimum": "1.0.2"
         }
       },
       {
