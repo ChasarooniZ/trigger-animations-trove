@@ -12,7 +12,7 @@
       "type": "animation-event",
       "inputs": {
         "name": {
-          "value": "effect:glitching,update:glitching"
+          "value": "condition:glitching,effect:glitching,update:glitching"
         }
       },
       "outs": {
@@ -24,8 +24,8 @@
     {
       "type": "extract-item",
       "position": {
-        "x": 655.9230769230769,
-        "y": 209.4
+        "x": 643.4230769230769,
+        "y": 196.89999999999998
       },
       "id": "P5ORAIWc5XmYFBxv",
       "custom": {
@@ -45,14 +45,6 @@
             "slug": "path",
             "isArray": false,
             "type": "text"
-          },
-          "TTpKGuPwgltjoQrV": {
-            "id": "TTpKGuPwgltjoQrV",
-            "input": "system.badge.value",
-            "label": "Badge",
-            "slug": "path",
-            "isArray": false,
-            "type": "number"
           }
         }
       },
@@ -255,16 +247,19 @@
     {
       "type": "execute-script",
       "position": {
-        "x": 860,
-        "y": -21
+        "x": 820.892857142857,
+        "y": -75.64285714285711
       },
       "id": "5tnUP0cdKPLVNFYZ",
       "inputs": {
         "script": {
-          "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst origin = inputs[0];\nawait Sequencer.EffectManager.endEffects({ origin });\nreturn [];"
+          "value": "/**\n * @param {unknown[]} inputs\n * @returns {boolean} to break out current process\n * @returns {{type: EntryType; value: unknown}[]}\n *\n * @example\n * const x = inputs[0];\n * const y = inputs[1];\n * return [{type: \"number\", value: x + y}];\n */\nconst origin = inputs[0];\nconst item = inputs[1];\nawait Sequencer.EffectManager.endEffects({ origin });\nconst badge = (item.system.badge ?? item.system.value)?.value;\nreturn [{type: \"number\", value: badge}];"
         },
         "oXnYAs5CbFbwQ8vo": {
           "connection": "P5ORAIWc5XmYFBxv:outputs:rnXhG3jx9k0aZNXw"
+        },
+        "6cf771DMs20dAIi0": {
+          "connection": "Da1yrLuOSzdLeTHs:outputs:item"
         }
       },
       "outs": {
@@ -280,6 +275,22 @@
             "slug": "input",
             "isArray": false,
             "type": "text"
+          },
+          "6cf771DMs20dAIi0": {
+            "id": "6cf771DMs20dAIi0",
+            "label": "Item",
+            "slug": "input",
+            "isArray": false,
+            "type": "item"
+          }
+        },
+        "outputs": {
+          "fEXyCmPyTyvVmTR7": {
+            "id": "fEXyCmPyTyvVmTR7",
+            "label": "Badge",
+            "slug": "output",
+            "isArray": false,
+            "type": "number"
           }
         }
       }
@@ -373,7 +384,7 @@
       },
       "inputs": {
         "input": {
-          "connection": "P5ORAIWc5XmYFBxv:outputs:TTpKGuPwgltjoQrV"
+          "connection": "aNc0SjKwrUV3Baci:outputs:entry"
         }
       },
       "outs": {
@@ -515,7 +526,7 @@
       },
       "inputs": {
         "input": {
-          "connection": "P5ORAIWc5XmYFBxv:outputs:TTpKGuPwgltjoQrV"
+          "connection": "qV0an4T8N2UeQGdi:outputs:entry"
         }
       },
       "outs": {
@@ -655,8 +666,42 @@
           "connection": "FbwbgI0mVrxO0RPW:ins:in"
         }
       }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "5tnUP0cdKPLVNFYZ:outputs:fEXyCmPyTyvVmTR7"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1905.25,
+        "y": 119
+      },
+      "id": "aNc0SjKwrUV3Baci"
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "5tnUP0cdKPLVNFYZ:outputs:fEXyCmPyTyvVmTR7"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 1917.75,
+        "y": 777.75
+      },
+      "id": "qV0an4T8N2UeQGdi"
     }
   ],
-  "id": "zD51VvuDClGiDdIN",
-  "description": "<p>Made by @Sasane</p>"
+  "id": "0cGcGxroO14gLGWy",
+  "description": "<p>Made by @Sasane</p>",
+  "tags": ["PF2e Trove", "sf2e", "conditions"],
+  "variables": {
+    "5tnUP0cdKPLVNFYZ:outputs:fEXyCmPyTyvVmTR7": {
+      "isArray": false,
+      "label": "Badge",
+      "type": "number"
+    }
+  }
 }
