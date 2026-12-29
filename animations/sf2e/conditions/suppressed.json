@@ -212,7 +212,7 @@
       "id": "ictQRW7Z9AdiNNAX",
       "inputs": {
         "name": {
-          "value": "effect:suppressed"
+          "value": "condition:suppressed,effect:suppressed"
         },
         "softFail": {
           "value": true
@@ -337,5 +337,6 @@
   "name": "Suppressed",
   "description": "<p>Written by @Sasane</p>",
   "folder": "Conditions",
-  "id": "pvhh1V8eKtOqdWEy"
+  "id": "6Cme5BBIpw9dALdm",
+  "tags": ["PF2e Trove", "sf2e", "conditions"]
 }
